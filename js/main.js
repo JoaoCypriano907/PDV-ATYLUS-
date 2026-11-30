@@ -1,5 +1,5 @@
 /**
- * PDV ATYLUS — Main Interactive Script
+ * Atylus PDV — Main Interactive Script
  * Navigation, Tabs, FAQ Accordion, Modals & UI Effects
  */
 

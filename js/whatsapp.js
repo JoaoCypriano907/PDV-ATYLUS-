@@ -1,5 +1,5 @@
 /**
- * PDV ATYLUS — WhatsApp Exclusivo para Contato & Atendimento Oficial
+ * Atylus PDV — WhatsApp Exclusivo para Contato & Atendimento Oficial
  * WhatsApp: +55 21 97315-8363
  * 
  * Regra: O WhatsApp é utilizado unicamente para contato, suporte e dúvidas comerciais.
@@ -9,7 +9,7 @@
 const WHATSAPP_CONFIG = {
   phoneNumber: '5521973158363',
   displayNumber: '(21) 97315-8363',
-  supportMessage: 'Olá! Gostaria de falar com o atendimento/suporte do PDV ATYLUS.'
+  supportMessage: 'Olá! Gostaria de falar com o atendimento/suporte do Atylus PDV.'
 };
 
 /**
