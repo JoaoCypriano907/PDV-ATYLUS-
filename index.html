@@ -25,8 +25,8 @@
   <link rel="apple-touch-icon" href="assets/images/atylus-logo.png">
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/style.css?v=4">
-  <link rel="stylesheet" href="css/responsive.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/responsive.css?v=5">
 </head>
 <body>
 
@@ -215,11 +215,11 @@
           </div>
         </div>
 
-        <!-- Hero Right Column (Animated Dual-Screen Showcase: Desktop + Tablet with Real PDV ATYLUS Panel) -->
+        <!-- Hero Right Column (Animated Dual-Screen Showcase: Desktop Login + Mobile Smartphone Painel) -->
         <div class="hero-screens-wrap">
           <div class="hero-screens-glow" aria-hidden="true"></div>
           <div class="hero-screens-stage">
-            <svg class="hero-screens-svg" viewBox="0 0 700 480" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Painel do PDV ATYLUS rodando no computador e no tablet">
+            <svg class="hero-screens-svg" viewBox="0 0 700 520" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tela de login do PDV ATYLUS no computador e painel no celular">
               <defs>
                 <linearGradient id="imacStandGrad" x1="0%" y1="0%" x2="0%" y2="100%">
                   <stop offset="0%" stop-color="#CBD5E1"/>
@@ -230,70 +230,166 @@
                   <stop offset="0%" stop-color="#F1F5F9"/>
                   <stop offset="100%" stop-color="#E2E8F0"/>
                 </linearGradient>
+                <linearGradient id="phoneBezelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1E293B"/>
+                  <stop offset="50%" stop-color="#0F172A"/>
+                  <stop offset="100%" stop-color="#020617"/>
+                </linearGradient>
                 <linearGradient id="screenSheenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
                   <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0"/>
-                  <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+                  <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.24"/>
                   <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0"/>
                   <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
                 </linearGradient>
                 <filter id="monitorShadow" x="-10%" y="-10%" width="125%" height="130%">
                   <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.16"/>
                 </filter>
-                <filter id="tabletShadow" x="-15%" y="-15%" width="135%" height="135%">
-                  <feDropShadow dx="-6" dy="16" stdDeviation="14" flood-color="#0F172A" flood-opacity="0.24"/>
+                <filter id="phoneShadow" x="-20%" y="-15%" width="145%" height="135%">
+                  <feDropShadow dx="-8" dy="18" stdDeviation="14" flood-color="#0F172A" flood-opacity="0.28"/>
                 </filter>
                 <clipPath id="monitorScreenClip">
-                  <rect x="40" y="34" width="516" height="262" rx="4"/>
+                  <rect x="30" y="34" width="510" height="316" rx="6"/>
                 </clipPath>
-                <clipPath id="tabletScreenClip">
-                  <rect x="378" y="276" width="290" height="160" rx="8"/>
+                <clipPath id="phoneScreenClip">
+                  <rect x="500" y="176" width="156" height="320" rx="22"/>
                 </clipPath>
               </defs>
 
               <!-- Desk Floor Shadow -->
-              <ellipse cx="298" cy="436" rx="220" ry="12" fill="#0F172A" fill-opacity="0.09"/>
-              <ellipse cx="523" cy="462" rx="145" ry="10" fill="#0F172A" fill-opacity="0.12"/>
+              <ellipse cx="285" cy="462" rx="215" ry="12" fill="#0F172A" fill-opacity="0.09"/>
+              <ellipse cx="578" cy="508" rx="82" ry="9" fill="#0F172A" fill-opacity="0.14"/>
 
-              <!-- ==================== 1. DESKTOP MONITOR ==================== -->
+              <!-- ==================== 1. DESKTOP MONITOR (LOGIN SCREEN) ==================== -->
               <g class="hero-monitor-layer">
                 <!-- Monitor Stand Neck & Base -->
-                <path d="M262 346 L334 346 L342 420 L254 420 Z" fill="url(#imacStandGrad)"/>
-                <rect x="214" y="420" width="168" height="10" rx="5" fill="url(#imacStandGrad)"/>
-                <rect x="214" y="428" width="168" height="3" rx="1.5" fill="#94A3B8" fill-opacity="0.5"/>
+                <path d="M250 388 L320 388 L328 450 L242 450 Z" fill="url(#imacStandGrad)"/>
+                <rect x="204" y="450" width="162" height="10" rx="5" fill="url(#imacStandGrad)"/>
+                <rect x="204" y="458" width="162" height="3" rx="1.5" fill="#94A3B8" fill-opacity="0.5"/>
 
                 <!-- Monitor Outer Frame -->
                 <g filter="url(#monitorShadow)">
-                  <rect x="24" y="18" width="548" height="332" rx="16" fill="#0F172A"/>
+                  <rect x="16" y="18" width="538" height="374" rx="16" fill="#0F172A"/>
                   <!-- Aluminum Chin -->
-                  <path d="M24 312 H572 V334 C572 342.8 564.8 350 556 350 H40 C31.2 350 24 342.8 24 334 V312 Z" fill="url(#imacChinGrad)"/>
-                  <circle cx="298" cy="331" r="4.5" fill="#94A3B8" fill-opacity="0.55"/>
+                  <path d="M16 356 H554 V376 C554 384.8 546.8 392 538 392 H32 C23.2 392 16 384.8 16 376 V356 Z" fill="url(#imacChinGrad)"/>
+                  <circle cx="285" cy="374" r="4.5" fill="#94A3B8" fill-opacity="0.55"/>
                   <!-- Webcam -->
-                  <circle cx="298" cy="26" r="2.2" fill="#334155"/>
-                  <circle cx="298" cy="26" r="0.9" fill="#38BDF8"/>
+                  <circle cx="285" cy="26" r="2.2" fill="#334155"/>
+                  <circle cx="285" cy="26" r="0.9" fill="#38BDF8"/>
                 </g>
 
-                <!-- Monitor Screen Real Panel Image -->
+                <!-- Monitor Screen Real Login Image -->
                 <g clip-path="url(#monitorScreenClip)">
-                  <rect x="40" y="34" width="516" height="262" fill="#FFFFFF"/>
-                  <image href="assets/images/dashboard-panel.png" x="40" y="34" width="516" height="262" preserveAspectRatio="xMidYMid slice"/>
-                  <rect class="hero-screen-sheen" x="-120" y="34" width="760" height="262" fill="url(#screenSheenGrad)"/>
+                  <rect x="30" y="34" width="510" height="316" fill="#F4F7FB"/>
+                  <image href="assets/images/atylus-pdv-login.png" x="30" y="34" width="510" height="316" preserveAspectRatio="xMidYMid meet"/>
+                  <rect class="hero-screen-sheen" x="-140" y="34" width="760" height="316" fill="url(#screenSheenGrad)"/>
                 </g>
               </g>
 
-              <!-- ==================== 2. OVERLAPPING TABLET ==================== -->
-              <g class="hero-tablet-layer">
-                <g filter="url(#tabletShadow)">
-                  <rect x="366" y="264" width="314" height="184" rx="18" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
-                  <!-- Front Camera on Left Bezel -->
-                  <circle cx="372" cy="356" r="1.8" fill="#475569"/>
+              <!-- ==================== 2. BOTTOM-RIGHT SMARTPHONE (PAINEL MOBILE) ==================== -->
+              <g class="hero-phone-layer">
+                <!-- Side Buttons -->
+                <rect x="490" y="232" width="3" height="18" rx="1.5" fill="#334155"/>
+                <rect x="490" y="258" width="3" height="28" rx="1.5" fill="#334155"/>
+                <rect x="663" y="248" width="3" height="36" rx="1.5" fill="#334155"/>
+
+                <!-- Smartphone Outer Body -->
+                <g filter="url(#phoneShadow)">
+                  <rect x="492" y="168" width="172" height="336" rx="28" fill="url(#phoneBezelGrad)" stroke="#475569" stroke-width="1.5"/>
                 </g>
 
-                <!-- Tablet Screen Real Panel Image -->
-                <g clip-path="url(#tabletScreenClip)">
-                  <rect x="378" y="276" width="290" height="160" fill="#FFFFFF"/>
-                  <image href="assets/images/dashboard-panel.png" x="378" y="276" width="290" height="160" preserveAspectRatio="xMidYMid slice"/>
-                  <rect class="hero-screen-sheen" x="260" y="276" width="520" height="160" fill="url(#screenSheenGrad)"/>
+                <!-- Smartphone Screen Content (Painel PDV ATYLUS Mobile) -->
+                <g clip-path="url(#phoneScreenClip)">
+                  <rect x="500" y="176" width="156" height="320" fill="#F8FAFC"/>
+
+                  <!-- Dynamic Island / Speaker -->
+                  <rect x="554" y="182" width="48" height="11" rx="5.5" fill="#0F172A"/>
+                  <circle cx="592" cy="187.5" r="2" fill="#1E293B"/>
+
+                  <!-- Top Mobile App Bar -->
+                  <rect x="500" y="196" width="156" height="30" fill="#FFFFFF"/>
+                  <line x1="500" y1="226" x2="656" y2="226" stroke="#E2E8F0" stroke-width="0.8"/>
+                  <circle cx="514" cy="211" r="7.5" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.8"/>
+                  <path d="M510 209 H517 L516 213 H511 Z" fill="#2563EB"/>
+                  <text x="526" y="210" fill="#0F172A" font-family="'Plus Jakarta Sans','Inter',sans-serif" font-weight="900" font-size="7.5">PDV <tspan fill="#2563EB">ATYLUS</tspan></text>
+                  <circle cx="528" cy="218" r="2" fill="#16A34A" class="hero-live-pulse"/>
+                  <text x="533" y="219.8" fill="#16A34A" font-family="'Inter',sans-serif" font-weight="800" font-size="5">OPEN</text>
+                  <circle cx="642" cy="211" r="7" fill="#DBEAFE"/>
+                  <text x="638.5" y="213.2" fill="#1D4ED8" font-family="'Inter',sans-serif" font-weight="800" font-size="5.5">01</text>
+
+                  <!-- Painel Title -->
+                  <text x="510" y="241" fill="#0F172A" font-family="'Plus Jakarta Sans','Inter',sans-serif" font-weight="900" font-size="10.5">Painel</text>
+                  <text x="510" y="250" fill="#64748B" font-family="'Inter',sans-serif" font-size="5.2">Caixa, estoque, fiado e movimento do dia</text>
+
+                  <!-- Primeiros Passos Card -->
+                  <rect x="508" y="258" width="140" height="190" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.9"/>
+                  <circle cx="520" cy="272" r="6" fill="#EFF6FF"/>
+                  <text x="530" y="271" fill="#0F172A" font-family="'Inter',sans-serif" font-weight="800" font-size="6.8">Primeiros passos</text>
+                  <text x="530" y="279" fill="#64748B" font-family="'Inter',sans-serif" font-size="4.8">Próximo: Sua primeira venda</text>
+                  <rect x="618" y="265" width="23" height="11" rx="5.5" fill="#F1F5F9"/>
+                  <text x="622.5" y="272.5" fill="#475569" font-family="'Inter',sans-serif" font-weight="700" font-size="4.8">2 de 8</text>
+
+                  <!-- Step 1: Primeira venda (Feito) -->
+                  <rect x="514" y="287" width="128" height="24" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.6"/>
+                  <circle cx="524" cy="299" r="5" fill="#DCFCE7"/>
+                  <path d="M521.5 299 L523.5 301 L526.8 297.2" stroke="#16A34A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="533" y="297.5" fill="#0F172A" font-family="'Inter',sans-serif" font-weight="800" font-size="5.8">Primeira venda</text>
+                  <text x="533" y="305" fill="#64748B" font-family="'Inter',sans-serif" font-size="4.4">Caixa aberto e registrado</text>
+                  <rect x="608" y="293" width="28" height="12" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="0.6"/>
+                  <text x="613.5" y="300.8" fill="#15803D" font-family="'Inter',sans-serif" font-weight="800" font-size="4.8">✓ Feito</text>
+
+                  <!-- Step 2: Seus dados (Feito) -->
+                  <rect x="514" y="315" width="128" height="24" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.6"/>
+                  <circle cx="524" cy="327" r="5" fill="#DCFCE7"/>
+                  <path d="M521.5 327 L523.5 329 L526.8 325.2" stroke="#16A34A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="533" y="325.5" fill="#0F172A" font-family="'Inter',sans-serif" font-weight="800" font-size="5.8">Seus dados</text>
+                  <text x="533" y="333" fill="#64748B" font-family="'Inter',sans-serif" font-size="4.4">Produtos importados</text>
+                  <rect x="608" y="321" width="28" height="12" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="0.6"/>
+                  <text x="613.5" y="328.8" fill="#15803D" font-family="'Inter',sans-serif" font-weight="800" font-size="4.8">✓ Feito</text>
+
+                  <!-- Step 3: Vender no celular (Fazer agora) -->
+                  <rect x="514" y="343" width="128" height="24" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.6"/>
+                  <circle cx="524" cy="355" r="5" fill="#EFF6FF"/>
+                  <rect x="522.2" y="352" width="3.6" height="6" rx="0.8" stroke="#2563EB" stroke-width="0.9"/>
+                  <text x="533" y="353.5" fill="#0F172A" font-family="'Inter',sans-serif" font-weight="800" font-size="5.8">Vender no celular</text>
+                  <text x="533" y="361" fill="#64748B" font-family="'Inter',sans-serif" font-size="4.4">Leia o QR Code e venda</text>
+                  <rect x="598" y="349" width="38" height="12" rx="6" fill="#2563EB"/>
+                  <text x="602.5" y="356.8" fill="#FFFFFF" font-family="'Inter',sans-serif" font-weight="800" font-size="4.5">Fazer agora →</text>
+
+                  <!-- Step 4: Mercado Pago (Fazer agora) -->
+                  <rect x="514" y="371" width="128" height="24" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.6"/>
+                  <circle cx="524" cy="383" r="5" fill="#EFF6FF"/>
+                  <rect x="521" y="381" width="6" height="4" rx="0.8" stroke="#2563EB" stroke-width="0.9"/>
+                  <text x="533" y="381.5" fill="#0F172A" font-family="'Inter',sans-serif" font-weight="800" font-size="5.8">Mercado Pago</text>
+                  <text x="533" y="389" fill="#64748B" font-family="'Inter',sans-serif" font-size="4.4">Pix automático no caixa</text>
+                  <rect x="598" y="377" width="38" height="12" rx="6" fill="#2563EB"/>
+                  <text x="602.5" y="384.8" fill="#FFFFFF" font-family="'Inter',sans-serif" font-weight="800" font-size="4.5">Fazer agora →</text>
+
+                  <!-- Step 5: Impressora (Fazer agora) -->
+                  <rect x="514" y="399" width="128" height="24" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.6"/>
+                  <circle cx="524" cy="411" r="5" fill="#EFF6FF"/>
+                  <text x="533" y="409.5" fill="#0F172A" font-family="'Inter',sans-serif" font-weight="800" font-size="5.8">Impressora</text>
+                  <text x="533" y="417" fill="#64748B" font-family="'Inter',sans-serif" font-size="4.4">Cupom 58mm e 80mm</text>
+                  <rect x="598" y="405" width="38" height="12" rx="6" fill="#2563EB"/>
+                  <text x="602.5" y="412.8" fill="#FFFFFF" font-family="'Inter',sans-serif" font-weight="800" font-size="4.5">Fazer agora →</text>
+
+                  <!-- Dark Update Pill inside Phone -->
+                  <rect x="514" y="427" width="128" height="16" rx="5" fill="#0F172A"/>
+                  <circle cx="522" cy="435" r="2.2" fill="#38BDF8"/>
+                  <text x="528" y="437" fill="#FFFFFF" font-family="'Inter',sans-serif" font-weight="700" font-size="4.8">Backup na nuvem e Fiscal disponíveis</text>
+
+                  <!-- Bottom Mobile Tab Bar -->
+                  <rect x="500" y="454" width="156" height="42" fill="#FFFFFF"/>
+                  <line x1="500" y1="454" x2="656" y2="454" stroke="#E2E8F0" stroke-width="0.8"/>
+                  <rect x="510" y="460" width="30" height="22" rx="6" fill="#EFF6FF"/>
+                  <text x="517.5" y="474" fill="#2563EB" font-family="'Inter',sans-serif" font-weight="800" font-size="5.2">Painel</text>
+                  <text x="548" y="474" fill="#64748B" font-family="'Inter',sans-serif" font-weight="600" font-size="5.2">Vender</text>
+                  <text x="583" y="474" fill="#64748B" font-family="'Inter',sans-serif" font-weight="600" font-size="5.2">Caixa</text>
+                  <text x="615" y="474" fill="#64748B" font-family="'Inter',sans-serif" font-weight="600" font-size="5.2">Estoque</text>
+
+                  <!-- iOS Home Indicator -->
+                  <rect x="556" y="488" width="44" height="3" rx="1.5" fill="#CBD5E1"/>
+                  <rect class="hero-screen-sheen" x="420" y="176" width="320" height="320" fill="url(#screenSheenGrad)"/>
                 </g>
               </g>
             </svg>

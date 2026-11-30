@@ -646,9 +646,15 @@ ul, ol {
   will-change: transform;
 }
 
-.hero-tablet-layer {
-  animation: heroTabletFloat 4.8s ease-in-out infinite -1.5s;
+.hero-phone-layer {
+  animation: heroPhoneFloat 4.8s ease-in-out infinite -1.5s;
   will-change: transform;
+}
+
+.hero-live-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: heroLiveDot 2s ease-in-out infinite;
 }
 
 .hero-screen-sheen {
@@ -672,9 +678,14 @@ ul, ol {
   50% { transform: translateY(-5px); }
 }
 
-@keyframes heroTabletFloat {
+@keyframes heroPhoneFloat {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-9px); }
+}
+
+@keyframes heroLiveDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.65; }
 }
 
 @keyframes heroScreenSheen {
@@ -686,7 +697,8 @@ ul, ol {
 @media (prefers-reduced-motion: reduce) {
   .hero-screens-stage,
   .hero-monitor-layer,
-  .hero-tablet-layer,
+  .hero-phone-layer,
+  .hero-live-pulse,
   .hero-screen-sheen {
     animation: none !important;
   }
