@@ -651,25 +651,9 @@ ul, ol {
   will-change: transform;
 }
 
-.hero-chart-bar {
-  transform-box: fill-box;
-  transform-origin: bottom center;
-  animation: heroChartPulse 3.2s ease-in-out infinite;
-}
-
-.hero-chart-bar.b1 { animation-delay: 0s; }
-.hero-chart-bar.b2 { animation-delay: 0.25s; }
-.hero-chart-bar.b3 { animation-delay: 0.5s; }
-.hero-chart-bar.b4 { animation-delay: 0.75s; }
-.hero-chart-bar.b5 { animation-delay: 1s; }
-.hero-chart-bar.b6 { animation-delay: 1.25s; }
-.hero-chart-bar.b7 { animation-delay: 1.5s; }
-.hero-chart-bar.b8 { animation-delay: 1.75s; }
-
-.hero-live-pulse {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: heroLiveDot 2s ease-in-out infinite;
+.hero-screen-sheen {
+  animation: heroScreenSheen 5.5s ease-in-out infinite;
+  pointer-events: none;
 }
 
 @keyframes heroShowcaseEnter {
@@ -693,22 +677,17 @@ ul, ol {
   50% { transform: translateY(-9px); }
 }
 
-@keyframes heroChartPulse {
-  0%, 100% { transform: scaleY(1); }
-  50% { transform: scaleY(0.76); }
-}
-
-@keyframes heroLiveDot {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.35); opacity: 0.65; }
+@keyframes heroScreenSheen {
+  0%, 70%, 100% { transform: translateX(-180px); opacity: 0; }
+  80% { opacity: 1; }
+  95% { transform: translateX(220px); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-screens-stage,
   .hero-monitor-layer,
   .hero-tablet-layer,
-  .hero-chart-bar,
-  .hero-live-pulse {
+  .hero-screen-sheen {
     animation: none !important;
   }
 }
