@@ -503,29 +503,29 @@ ul, ol {
    1. HERO SECTION
    ========================================================================== */
 .hero-section {
-  padding: 60px 0 80px;
+  padding: 44px 0 68px;
   background: #ffffff;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 48px;
+  grid-template-columns: 1fr 1.04fr;
+  gap: 32px;
   align-items: center;
 }
 
 .hero-left-content {
-  padding-right: 12px;
+  padding-right: 8px;
 }
 
 .hero-main-title {
   font-family: var(--font-display);
-  font-size: 3.2rem;
+  font-size: 2.95rem;
   font-weight: 900;
   color: var(--text-main);
   line-height: 1.15;
   letter-spacing: -0.025em;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 
 .hero-main-title .blue-span {
@@ -533,10 +533,10 @@ ul, ol {
 }
 
 .hero-description {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   color: var(--text-body);
-  line-height: 1.65;
-  margin-bottom: 32px;
+  line-height: 1.6;
+  margin-bottom: 24px;
 }
 
 .hero-checklist-grid {
@@ -566,6 +566,151 @@ ul, ol {
   flex-shrink: 0;
   font-weight: 800;
   font-size: 0.8rem;
+}
+
+.hero-cta-actions {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.hero-primary-cta {
+  width: auto;
+  min-width: 250px;
+  padding: 15px 30px;
+}
+
+.hero-trial-pill {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  padding: 10px 18px;
+  border-radius: var(--radius-full);
+  font-size: 0.88rem;
+  color: #166534;
+  font-weight: 700;
+}
+
+.hero-trial-pill a {
+  color: #15803d;
+  text-decoration: underline;
+  font-weight: 800;
+}
+
+/* Hero Right Dual-Screen Showcase (Desktop + Tablet) */
+.hero-screens-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0;
+}
+
+.hero-screens-glow {
+  position: absolute;
+  inset: 4% 2%;
+  background: radial-gradient(circle at 60% 45%, rgba(16, 185, 129, 0.16) 0%, rgba(37, 99, 235, 0.12) 45%, rgba(255, 255, 255, 0) 75%);
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-screens-stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 640px;
+  animation: heroShowcaseEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-screens-stage:hover {
+  transform: translateY(-4px);
+}
+
+.hero-screens-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.hero-monitor-layer {
+  animation: heroMonitorFloat 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-tablet-layer {
+  animation: heroTabletFloat 4.8s ease-in-out infinite -1.5s;
+  will-change: transform;
+}
+
+.hero-chart-bar {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: heroChartPulse 3.2s ease-in-out infinite;
+}
+
+.hero-chart-bar.b1 { animation-delay: 0s; }
+.hero-chart-bar.b2 { animation-delay: 0.25s; }
+.hero-chart-bar.b3 { animation-delay: 0.5s; }
+.hero-chart-bar.b4 { animation-delay: 0.75s; }
+.hero-chart-bar.b5 { animation-delay: 1s; }
+.hero-chart-bar.b6 { animation-delay: 1.25s; }
+.hero-chart-bar.b7 { animation-delay: 1.5s; }
+.hero-chart-bar.b8 { animation-delay: 1.75s; }
+
+.hero-live-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: heroLiveDot 2s ease-in-out infinite;
+}
+
+@keyframes heroShowcaseEnter {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes heroMonitorFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes heroTabletFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes heroChartPulse {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.76); }
+}
+
+@keyframes heroLiveDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.65; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-screens-stage,
+  .hero-monitor-layer,
+  .hero-tablet-layer,
+  .hero-chart-bar,
+  .hero-live-pulse {
+    animation: none !important;
+  }
 }
 
 /* Hero Right Offer Card (Blue Border Frame) */
@@ -1985,6 +2130,8 @@ ul, ol {
   font-size: 1.3rem;
   font-weight: 700;
   color: var(--blue-primary);
+  flex-shrink: 0;
+  line-height: 1;
   transition: transform var(--transition);
 }
 
@@ -1995,12 +2142,16 @@ ul, ol {
 .faq-content-answer {
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.3s ease-out;
+  visibility: hidden;
+  opacity: 0;
+  transition: max-height 0.3s ease-out, opacity 0.25s ease, visibility 0.3s ease;
   padding: 0 24px;
 }
 
 .faq-item-box.active .faq-content-answer {
-  max-height: 500px;
+  max-height: 1000px;
+  visibility: visible;
+  opacity: 1;
   padding-bottom: 20px;
 }
 

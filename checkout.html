@@ -12,8 +12,8 @@
   <link rel="apple-touch-icon" href="assets/images/atylus-logo.png">
 
   <!-- Fonts & Styles -->
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/responsive.css?v=2">
 
   <style>
     /* Specific Checkout Styles matching user's 4 screenshots */
@@ -768,9 +768,33 @@
     }
 
     @media (max-width: 768px) {
+      .checkout-wrapper {
+        padding: 0 14px;
+        margin: 20px auto 110px;
+      }
       .checkout-license-card {
         flex-direction: column;
         align-items: flex-start;
+        padding: 22px 18px;
+      }
+      .modules-bundle-box,
+      .notice-how-it-works,
+      .order-summary-box {
+        padding: 20px 16px;
+        border-radius: 16px;
+      }
+      .bundle-header {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .bundle-badge {
+        white-space: nowrap;
+        font-size: 0.72rem;
+        padding: 4px 12px;
+      }
+      .module-item-row {
+        gap: 10px;
+        padding: 14px;
       }
       .payment-methods-grid {
         grid-template-columns: 1fr;
@@ -782,8 +806,17 @@
       .btn-green-upsell {
         width: 100%;
       }
-      .checkout-wrapper {
-        margin-bottom: 120px;
+      .summary-security-footer {
+        flex-wrap: wrap;
+        gap: 8px 16px;
+      }
+      .checkout-sticky-footer {
+        padding: 12px 16px;
+        gap: 12px;
+      }
+      .btn-sticky-pay {
+        padding: 11px 20px;
+        font-size: 0.9rem;
       }
     }
   </style>
