@@ -200,10 +200,28 @@ ul, ol {
 }
 
 .brand-logo-img {
-  height: 44px;
-  width: auto;
+  width: 46px;
+  height: 46px;
+  border-radius: 11px;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.16);
   transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
   will-change: transform;
+}
+
+.brand-logo-text {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.38rem;
+  letter-spacing: -0.03em;
+  color: #0f172a;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.brand-logo-text span {
+  color: var(--blue-primary);
 }
 
 .brand-logo-svg {
