@@ -1543,6 +1543,47 @@ ul, ol {
   box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
 }
 
+.module-card-coming-soon {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.module-card-coming-soon:hover {
+  border-color: #94a3b8;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+.badge-coming-soon {
+  display: inline-flex;
+  align-items: center;
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fde68a;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 9px;
+  border-radius: 9999px;
+  margin-bottom: 4px;
+}
+
+.module-card-coming-soon .module-price-val,
+.module-card-coming-soon .module-price-type {
+  color: #64748b;
+}
+
+.module-pill-action-btn.module-pill-coming-soon,
+.module-pill-action-btn.module-pill-coming-soon:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #64748b;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
 /* Bank, Gateway & Payment Logos Components */
 .payment-banks-strip {
   background: #ffffff;
@@ -2183,7 +2224,7 @@ ul, ol {
 .site-footer {
   background: #ffffff;
   border-top: 1px solid var(--border-light);
-  padding: 60px 0 30px;
+  padding: 60px 0 92px;
 }
 
 .footer-columns-grid {
@@ -2536,6 +2577,24 @@ ul, ol {
 [data-theme="dark"] .module-pill-action-btn:hover {
   background: #2563eb;
   color: #ffffff;
+}
+
+[data-theme="dark"] .module-card-coming-soon {
+  background: #0f172a;
+  border-color: #334155;
+}
+
+[data-theme="dark"] .badge-coming-soon {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+[data-theme="dark"] .module-pill-action-btn.module-pill-coming-soon,
+[data-theme="dark"] .module-pill-action-btn.module-pill-coming-soon:hover {
+  background: #1e293b;
+  border-color: #334155;
+  color: #94a3b8;
 }
 
 [data-theme="dark"] .testimonials-section {

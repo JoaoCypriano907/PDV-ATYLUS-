@@ -300,6 +300,40 @@
       letter-spacing: 0.02em;
     }
 
+    .badge-coming-soon {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fde68a;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .module-item-row.module-item-coming-soon {
+      background: #f8fafc;
+      border-color: #e2e8f0;
+      cursor: default;
+    }
+
+    .module-item-row.module-item-coming-soon:hover {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+      transform: none;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+
+    .module-item-row.module-item-coming-soon .module-item-checkbox {
+      cursor: not-allowed;
+      opacity: 0.45;
+    }
+
+    .module-item-row.module-item-coming-soon .module-item-price {
+      color: #64748b;
+    }
+
     .module-item-price {
       font-family: var(--font-display);
       font-size: 1.05rem;
@@ -912,11 +946,11 @@
           </span>
           <span class="bundle-badge">LEVE 3, PAGUE 2</span>
         </div>
-        <p class="bundle-sub">Marque os 3 e um deles sai de graça.</p>
+        <p class="bundle-sub">Marque os 3 e um deles sai de graça (promoção válida com todos os 3 módulos disponíveis).</p>
 
         <!-- Module 1: Google Drive -->
-        <div class="module-item-row" id="row-drive" onclick="toggleCheckbox('check-drive', event)">
-          <input type="checkbox" class="module-item-checkbox module-calc" data-name="Backup automático no Google Drive" data-price="39.90" data-group="bundle" id="check-drive" onclick="event.stopPropagation();">
+        <div class="module-item-row module-item-coming-soon" id="row-drive">
+          <input type="checkbox" class="module-item-checkbox module-calc" data-name="Backup automático no Google Drive" data-price="39.90" data-group="bundle" id="check-drive" disabled onclick="event.stopPropagation();">
           
           <!-- Google Drive Authentic Visual Icon -->
           <div class="module-icon-container">
@@ -927,7 +961,7 @@
             <div class="module-item-title-wrap">
               <span class="module-item-name">
                 Backup automático no Google Drive
-                <span class="badge-recommended">RECOMENDADO</span>
+                <span class="badge-coming-soon">EM BREVE</span>
               </span>
               <span class="module-item-price">+ R$ 39,90</span>
             </div>
@@ -1012,8 +1046,8 @@
         <h3 style="font-family: var(--font-display); font-size: 1.15rem; font-weight: 900; color: #0f172a; margin-bottom: 14px;">Mais recursos</h3>
 
         <!-- Module 4: NFC-e -->
-        <div class="module-item-row" id="row-nfce" onclick="toggleCheckbox('check-nfce', event)">
-          <input type="checkbox" class="module-item-checkbox module-calc" data-name="Emissão de NFC-e" data-price="699.00" id="check-nfce" onclick="event.stopPropagation();">
+        <div class="module-item-row module-item-coming-soon" id="row-nfce">
+          <input type="checkbox" class="module-item-checkbox module-calc" data-name="Emissão de NFC-e" data-price="699.00" id="check-nfce" disabled onclick="event.stopPropagation();">
           
           <!-- NFC-e Visual Icon -->
           <div class="module-icon-container">
@@ -1022,7 +1056,10 @@
 
           <div class="module-item-info">
             <div class="module-item-title-wrap">
-              <span class="module-item-name">Emissão de NFC-e</span>
+              <span class="module-item-name">
+                Emissão de NFC-e
+                <span class="badge-coming-soon">EM BREVE</span>
+              </span>
               <span class="module-item-price">+ R$ 699,00</span>
             </div>
             <p class="module-item-desc">Emita o cupom fiscal eletrônico do consumidor (NFC-e) direto na finalização da venda no caixa em poucos segundos. Impressão rápida na bobina térmica com QR Code e envio automático de XML para o cliente e contador.</p>
@@ -1050,8 +1087,8 @@
         </div>
 
         <!-- Module 5: Mercado Pago -->
-        <div class="module-item-row" id="row-mercadopago" onclick="toggleCheckbox('check-mercadopago', event)">
-          <input type="checkbox" class="module-item-checkbox module-calc" data-name="Recebimento pelo Mercado Pago" data-price="99.90" id="check-mercadopago" onclick="event.stopPropagation();">
+        <div class="module-item-row module-item-coming-soon" id="row-mercadopago">
+          <input type="checkbox" class="module-item-checkbox module-calc" data-name="Recebimento pelo Mercado Pago" data-price="99.90" id="check-mercadopago" disabled onclick="event.stopPropagation();">
           
           <!-- Mercado Pago Visual Icon -->
           <div class="module-icon-container">
@@ -1060,7 +1097,10 @@
 
           <div class="module-item-info">
             <div class="module-item-title-wrap">
-              <span class="module-item-name">Recebimento pelo Mercado Pago</span>
+              <span class="module-item-name">
+                Recebimento pelo Mercado Pago
+                <span class="badge-coming-soon">EM BREVE</span>
+              </span>
               <span class="module-item-price">+ R$ 99,90</span>
             </div>
             <p class="module-item-desc">O Pix cai confirmado na tela do caixa e a maquininha Point cobra o valor da venda sem ninguém digitar.</p>
@@ -1312,11 +1352,11 @@
               <img src="assets/images/google-drive.svg" alt="Backup Google Drive" width="28" height="25" style="display: block;">
             </div>
             <div class="notice-upsell-text">
-              Recomendamos o <strong>backup automático no Google Drive:</strong> uma cópia na sua conta Google a cada meia hora, sem você precisar lembrar.
+              <strong>Em breve: backup automático no Google Drive</strong> — uma cópia na sua conta Google a cada meia hora, sem você precisar lembrar.
             </div>
           </div>
-          <button type="button" class="btn-green-upsell" onclick="toggleDriveFromUpsell()">
-            Incluir backup automático • + R$ 39,90
+          <button type="button" class="btn-green-upsell" disabled style="background: #e2e8f0; color: #64748b; cursor: not-allowed; box-shadow: none;">
+            Disponível em breve
           </button>
         </div>
 
@@ -1586,7 +1626,7 @@
         return;
       }
       const cb = document.getElementById(id);
-      if (cb) {
+      if (cb && !cb.disabled) {
         cb.checked = !cb.checked;
         const row = cb.closest('.module-item-row');
         if (cb.checked) row.classList.add('selected');
@@ -1612,6 +1652,7 @@
 
     function toggleDriveFromUpsell() {
       const checkDrive = document.getElementById('check-drive');
+      if (!checkDrive || checkDrive.disabled) return;
       checkDrive.checked = !checkDrive.checked;
       const row = document.getElementById('row-drive');
       if (checkDrive.checked) row.classList.add('selected');
@@ -1803,11 +1844,27 @@
         const row = document.getElementById(target.rowId);
         const drawer = document.getElementById(target.drawerId);
 
-        if (cb) cb.checked = true;
-        if (row) {
-          row.classList.add('selected');
-          row.style.borderColor = '#0284c7';
-          row.style.boxShadow = '0 0 0 3px rgba(2, 132, 199, 0.35), 0 8px 24px rgba(2, 132, 199, 0.15)';
+        if (cb && !cb.disabled) {
+          cb.checked = true;
+          if (row) {
+            row.classList.add('selected');
+            row.style.borderColor = '#0284c7';
+            row.style.boxShadow = '0 0 0 3px rgba(2, 132, 199, 0.35), 0 8px 24px rgba(2, 132, 199, 0.15)';
+          }
+
+          // Show banner at top
+          const banner = document.getElementById('moduleNotificationBanner');
+          const bannerName = document.getElementById('bannerModuleName');
+          const btnScroll = document.getElementById('btnScrollToModule');
+          if (banner && bannerName) {
+            bannerName.textContent = target.name;
+            banner.style.display = 'block';
+          }
+          if (btnScroll && row) {
+            btnScroll.onclick = () => {
+              row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            };
+          }
         }
 
         // Auto-expand the drawer so emission/module options are immediately visible
@@ -1817,20 +1874,6 @@
           if (toggleBtn) {
             toggleBtn.innerHTML = 'Recolher <span>∧</span>';
           }
-        }
-
-        // Show banner at top
-        const banner = document.getElementById('moduleNotificationBanner');
-        const bannerName = document.getElementById('bannerModuleName');
-        const btnScroll = document.getElementById('btnScrollToModule');
-        if (banner && bannerName) {
-          bannerName.textContent = target.name;
-          banner.style.display = 'block';
-        }
-        if (btnScroll && row) {
-          btnScroll.onclick = () => {
-            row.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          };
         }
 
         // Auto-scroll directly to the target module row so user sees it right away!
