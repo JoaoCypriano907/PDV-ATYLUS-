@@ -1,11 +1,11 @@
 /**
- * Atylus PDV — Cadastro de Usuários
- * Validação, máscaras, UX de senha, modais e contrato preparado para backend.
+ * Atylus PDV — Zona de Cadastro & Acesso (Split Login + Cadastro)
+ * Validação, máscaras inteligentes, recuperação de senha, Google OAuth hook e integração com API.
  *
  * Segurança:
  * - Senhas nunca são armazenadas em localStorage, sessionStorage, cookies ou URL.
- * - Nenhuma simulação de cadastro concluído ocorre sem resposta real do backend.
- * - O backend deve aplicar hash seguro (ex.: Argon2id ou bcrypt) antes de persistir a senha.
+ * - Nenhuma simulação de cadastro ou autenticação ocorre sem resposta real do servidor.
+ * - O backend deve aplicar hash seguro (ex.: scrypt, Argon2id ou bcrypt) antes de persistir senhas.
  */
 
 (function (globalScope) {
@@ -16,6 +16,8 @@
     registerEndpoint: '',
     checkDuplicateEndpoint: '',
     loginEndpoint: '',
+    forgotPasswordEndpoint: '',
+    googleAuthUrl: '',
     timeoutMs: 12000
   };
 
@@ -28,16 +30,19 @@
     const cfg = getApiConfig();
     const explicit = cfg[endpointKey];
     if (explicit && typeof explicit === 'string' && explicit.trim()) {
-      return explicit.trim();
+      return { url: explicit.trim(), isExplicit: true };
     }
     if (cfg.apiBaseUrl && typeof cfg.apiBaseUrl === 'string' && cfg.apiBaseUrl.trim()) {
-      return cfg.apiBaseUrl.trim().replace(/\/+$/, '') + defaultPath;
+      return { url: cfg.apiBaseUrl.trim().replace(/\/+$/, '') + defaultPath, isExplicit: true };
     }
-    return '';
+    if (typeof window !== 'undefined' && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
+      return { url: defaultPath, isExplicit: false };
+    }
+    return { url: '', isExplicit: false };
   }
 
   /* ========================================================================
-     1. MÁSCARAS E FORMATAÇÃO
+     1. MÁSCARAS E DETECÇÃO INTELIGENTE
      ======================================================================== */
   function onlyDigits(value) {
     return String(value || '').replace(/\D/g, '');
@@ -77,6 +82,38 @@
     return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
   }
 
+  function detectContactType(value) {
+    const str = String(value || '').trim();
+    if (!str) return null;
+    if (str.includes('@') || /[A-Za-zÀ-ÿ]/.test(str)) {
+      return 'email';
+    }
+    const digits = onlyDigits(str);
+    return digits.length > 0 ? 'phone' : null;
+  }
+
+  function formatContactInput(value) {
+    const raw = String(value || '');
+    if (!raw) return '';
+
+    // Se contém letra ou '@', mantém texto limpo de e-mail (remove máscara de telefone residual)
+    if (raw.includes('@') || /[A-Za-zÀ-ÿ]/.test(raw)) {
+      if (/^\(\d{2}\)\s?/.test(raw)) {
+        return raw.replace(/^\((\d{2})\)\s?/, '$1').replace(/-/g, '');
+      }
+      return raw;
+    }
+
+    // Se é numérico/telefone e tem pelo menos 3 dígitos, aplica máscara BR
+    if (/^[\d\s()-]+$/.test(raw)) {
+      const digits = onlyDigits(raw);
+      if (digits.length >= 3) {
+        return formatPhone(digits);
+      }
+    }
+    return raw;
+  }
+
   function detectDocumentType(value) {
     const digits = onlyDigits(value);
     if (!digits.length) return null;
@@ -92,7 +129,7 @@
       return { valid: false, value: '', error: 'Informe seu nome completo.' };
     }
     if (cleaned.length < 5) {
-      return { valid: false, value: cleaned, error: 'Informe seu nome completo (nome e sobrenome).' };
+      return { valid: false, value: cleaned, error: 'Informe nome e sobrenome.' };
     }
     const words = cleaned.split(' ').filter(Boolean);
     if (words.length < 2 || words.every((w) => w.length < 2)) {
@@ -171,9 +208,9 @@
       return { valid: true, type: 'CNPJ', digits, error: '' };
     }
     if (digits.length < 11) {
-      return { valid: false, type: 'CPF', digits, error: 'CPF incompleto. Informe 11 dígitos (ou 14 para CNPJ).' };
+      return { valid: false, type: 'CPF', digits, error: 'CPF incompleto. Informe 11 dígitos.' };
     }
-    return { valid: false, type: 'CNPJ', digits, error: 'CNPJ incompleto. Informe os 14 dígitos do CNPJ.' };
+    return { valid: false, type: 'CNPJ', digits, error: 'CNPJ incompleto. Informe 14 dígitos.' };
   }
 
   function validateEmail(value) {
@@ -194,13 +231,13 @@
   function validatePhone(value) {
     const digits = onlyDigits(value);
     if (!digits) {
-      return { valid: false, digits: '', error: 'Informe seu telefone ou WhatsApp.' };
+      return { valid: false, digits: '', error: 'Informe seu celular com DDD.' };
     }
     if (digits.length < 10 || digits.length > 11) {
-      return { valid: false, digits, error: 'Informe um telefone/WhatsApp válido com DDD.' };
+      return { valid: false, digits, error: 'Informe um celular ou telefone válido com DDD.' };
     }
     if (/^(\d)\1+$/.test(digits)) {
-      return { valid: false, digits, error: 'Telefone/WhatsApp inválido.' };
+      return { valid: false, digits, error: 'Número de celular inválido.' };
     }
     const ddd = Number(digits.slice(0, 2));
     if (ddd < 11 || ddd > 99 || ddd % 10 === 0) {
@@ -212,18 +249,52 @@
     return { valid: true, digits, error: '' };
   }
 
-  function validateCompanyName(value) {
-    const cleaned = String(value || '').trim().replace(/\s+/g, ' ');
+  function validateContact(value) {
+    const cleaned = String(value || '').trim();
     if (!cleaned) {
-      return { valid: false, value: '', error: 'Informe o nome da sua empresa ou comércio.' };
+      return { valid: false, type: null, normalized: '', display: '', error: 'Informe seu celular com DDD ou e-mail.' };
     }
-    if (cleaned.length < 2) {
-      return { valid: false, value: cleaned, error: 'O nome da empresa deve ter pelo menos 2 caracteres.' };
+    const type = detectContactType(cleaned);
+    if (type === 'email') {
+      const res = validateEmail(cleaned);
+      return {
+        valid: res.valid,
+        type: 'email',
+        normalized: res.value,
+        display: res.value,
+        error: res.error
+      };
     }
-    if (cleaned.length > 120) {
-      return { valid: false, value: cleaned, error: 'O nome da empresa deve ter no máximo 120 caracteres.' };
+    const phoneRes = validatePhone(cleaned);
+    return {
+      valid: phoneRes.valid,
+      type: 'phone',
+      normalized: phoneRes.digits,
+      display: phoneRes.valid ? formatPhone(phoneRes.digits) : cleaned,
+      error: phoneRes.error
+    };
+  }
+
+  function validateLoginIdentifier(value) {
+    const cleaned = String(value || '').trim();
+    if (!cleaned) {
+      return { valid: false, normalized: '', error: 'Informe seu e-mail, celular ou nome de usuário.' };
     }
-    return { valid: true, value: cleaned, error: '' };
+    if (cleaned.includes('@')) {
+      const emailRes = validateEmail(cleaned);
+      return { valid: emailRes.valid, normalized: emailRes.value, error: emailRes.error };
+    }
+    if (/^[\d\s().-]+$/.test(cleaned)) {
+      const digits = onlyDigits(cleaned);
+      if (digits.length === 10 || digits.length === 11 || digits.length === 14) {
+        return { valid: true, normalized: digits, error: '' };
+      }
+      return { valid: false, normalized: digits, error: 'Informe um celular, CPF/CNPJ, e-mail ou nome de usuário válido.' };
+    }
+    if (cleaned.length < 3) {
+      return { valid: false, normalized: cleaned, error: 'O nome de usuário deve ter pelo menos 3 caracteres.' };
+    }
+    return { valid: true, normalized: cleaned.toLowerCase(), error: '' };
   }
 
   function evaluatePasswordStrength(value) {
@@ -266,21 +337,9 @@
     return { valid: true, error: '' };
   }
 
-  function validateConfirmPassword(password, confirmPassword) {
-    const pwd = String(password || '');
-    const confirm = String(confirmPassword || '');
-    if (!confirm) {
-      return { valid: false, error: 'Confirme a sua senha.' };
-    }
-    if (pwd !== confirm) {
-      return { valid: false, error: 'As senhas não coincidem.' };
-    }
-    return { valid: true, error: '' };
-  }
-
   function validateTerms(checked) {
     if (!checked) {
-      return { valid: false, error: 'É necessário aceitar os Termos de Uso e a Política de Privacidade.' };
+      return { valid: false, error: 'É necessário concordar com os Termos de Uso e a Política de Privacidade.' };
     }
     return { valid: true, error: '' };
   }
@@ -289,6 +348,8 @@
     onlyDigits,
     formatCpfCnpj,
     formatPhone,
+    formatContactInput,
+    detectContactType,
     detectDocumentType,
     validateFullName,
     validateCpf,
@@ -296,10 +357,10 @@
     validateCpfOrCnpj,
     validateEmail,
     validatePhone,
-    validateCompanyName,
+    validateContact,
+    validateLoginIdentifier,
     evaluatePasswordStrength,
     validatePassword,
-    validateConfirmPassword,
     validateTerms
   };
 
@@ -318,15 +379,24 @@
 
   function bootstrapCadastro() {
     initCadastroModal();
-    initRegistrationPage();
-    initLoginModal();
     initPasswordToggles();
+    initRegistrationForm();
+    initLoginAndRecoveryPanel();
   }
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', bootstrapCadastro);
   } else {
     bootstrapCadastro();
+  }
+
+  function closeMobileDrawerIfOpen() {
+    const drawer = document.querySelector('.mobile-nav-drawer');
+    const overlay = document.querySelector('.mobile-overlay');
+    if (drawer && drawer.classList.contains('active')) {
+      drawer.classList.remove('active');
+      if (overlay) overlay.classList.remove('active');
+    }
   }
 
   function initCadastroModal() {
@@ -337,18 +407,7 @@
     openTriggers.forEach((trigger) => {
       trigger.addEventListener('click', (e) => {
         e.preventDefault();
-
-        const drawer = document.querySelector('.mobile-nav-drawer');
-        const overlay = document.querySelector('.mobile-overlay');
-        if (drawer && drawer.classList.contains('active')) {
-          drawer.classList.remove('active');
-          if (overlay) overlay.classList.remove('active');
-        }
-
-        const loginModal = document.getElementById('modal-login');
-        if (loginModal && loginModal.classList.contains('active')) {
-          loginModal.classList.remove('active');
-        }
+        closeMobileDrawerIfOpen();
 
         cadastroModal.classList.add('active');
         document.body.style.overflow = 'hidden';
@@ -358,7 +417,7 @@
       });
     });
 
-    // Preserva o bloqueio de scroll do modal de cadastro ao fechar Termos/Privacidade sobrepostos
+    // Garante que fechar Termos/Privacidade sobrepostos mantém o scroll travado enquanto o modal principal estiver aberto
     ['modal-termos', 'modal-privacidade'].forEach((subModalId) => {
       const subModal = document.getElementById(subModalId);
       if (!subModal) return;
@@ -455,18 +514,48 @@
     }
   }
 
-  function initRegistrationPage() {
+  function switchLeftPaneView(viewId) {
+    const views = ['loginMainView', 'forgotPasswordView', 'loginSuccessView'];
+    views.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('is-active', id === viewId);
+    });
+  }
+
+  function focusLoginInput(prefillValue) {
+    const cadastroModal = document.getElementById('modal-cadastro');
+    if (cadastroModal && !cadastroModal.classList.contains('active')) {
+      cadastroModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    switchLeftPaneView('loginMainView');
+
+    const loginIdentifier = document.getElementById('loginIdentifier');
+    const loginPassword = document.getElementById('loginPassword');
+    if (loginIdentifier) {
+      if (prefillValue) {
+        loginIdentifier.value = prefillValue;
+        if (loginPassword) {
+          setTimeout(() => loginPassword.focus(), 60);
+          return;
+        }
+      }
+      loginIdentifier.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => loginIdentifier.focus(), 60);
+    }
+  }
+
+  /* ========================================================================
+     4. FORMULÁRIO DE CADASTRO (PAINEL DIREITO AZUL)
+     ======================================================================== */
+  function initRegistrationForm() {
     const form = document.getElementById('cadastroForm');
     if (!form) return;
 
     const fields = {
       fullName: document.getElementById('fullName'),
-      document: document.getElementById('document'),
-      email: document.getElementById('email'),
-      phone: document.getElementById('phone'),
-      companyName: document.getElementById('companyName'),
+      contact: document.getElementById('contact'),
       password: document.getElementById('password'),
-      confirmPassword: document.getElementById('confirmPassword'),
       acceptTerms: document.getElementById('acceptTerms')
     };
 
@@ -474,12 +563,12 @@
     const errors = {};
     Object.keys(fields).forEach((key) => {
       if (fields[key]) {
-        wrappers[key] = fields[key].closest('.cadastro-field');
+        wrappers[key] = fields[key].closest('.split-field');
         errors[key] = document.getElementById(`${key}Error`);
       }
     });
 
-    const docTypeBadge = document.getElementById('docTypeBadge');
+    const contactTypeBadge = document.getElementById('contactTypeBadge');
     const strengthWrap = document.getElementById('passwordStrengthWrap');
     const strengthText = document.getElementById('passwordStrengthText');
     const formAlert = document.getElementById('cadastroFormAlert');
@@ -487,26 +576,30 @@
     const submitBtnText = document.getElementById('cadastroSubmitBtnText');
     const formContainer = document.getElementById('cadastroFormContainer');
     const successCard = document.getElementById('cadastroSuccessCard');
+    const successFocusLoginBtn = document.getElementById('successFocusLoginBtn');
+    const registerAnotherBtn = document.getElementById('registerAnotherBtn');
 
     const touched = {};
-    const duplicateConflicts = { email: '', document: '' };
+    const duplicateConflicts = { contact: '' };
     let isSubmitting = false;
+    let lastRegisteredContact = '';
 
-    function updateDocBadge(val) {
-      if (!docTypeBadge) return;
-      const docType = detectDocumentType(val);
-      if (!docType) {
-        docTypeBadge.classList.add('is-hidden');
-        docTypeBadge.textContent = '';
+    function updateContactBadge(val) {
+      if (!contactTypeBadge) return;
+      const type = detectContactType(val);
+      if (!type) {
+        contactTypeBadge.classList.add('is-hidden');
+        contactTypeBadge.textContent = '';
       } else {
-        docTypeBadge.classList.remove('is-hidden');
-        docTypeBadge.textContent = docType;
+        contactTypeBadge.classList.remove('is-hidden');
+        contactTypeBadge.textContent = type === 'email' ? 'E-mail' : 'Celular';
       }
     }
 
     function updateStrengthMeter(val) {
       if (!strengthWrap || !strengthText) return;
       const evaluation = evaluatePasswordStrength(val);
+      strengthWrap.classList.toggle('is-visible', Boolean(val && val.length > 0));
       strengthWrap.setAttribute('data-strength', evaluation.level);
       strengthText.textContent = evaluation.label;
     }
@@ -521,29 +614,14 @@
         case 'fullName':
           result = validateFullName(el.value);
           break;
-        case 'document':
-          result = validateCpfOrCnpj(el.value);
-          if (result.valid && duplicateConflicts.document) {
-            result = { valid: false, error: duplicateConflicts.document };
+        case 'contact':
+          result = validateContact(el.value);
+          if (result.valid && duplicateConflicts.contact) {
+            result = { valid: false, error: duplicateConflicts.contact };
           }
-          break;
-        case 'email':
-          result = validateEmail(el.value);
-          if (result.valid && duplicateConflicts.email) {
-            result = { valid: false, error: duplicateConflicts.email };
-          }
-          break;
-        case 'phone':
-          result = validatePhone(el.value);
-          break;
-        case 'companyName':
-          result = validateCompanyName(el.value);
           break;
         case 'password':
           result = validatePassword(el.value);
-          break;
-        case 'confirmPassword':
-          result = validateConfirmPassword(fields.password.value, el.value);
           break;
         case 'acceptTerms':
           result = validateTerms(el.checked);
@@ -554,117 +632,86 @@
 
       if (shouldShow) {
         setFieldState(wrappers[key], errors[key], result.valid, result.error);
-      } else if (result.valid && el.value) {
+      } else if (result.valid && (el.type === 'checkbox' ? el.checked : el.value)) {
         setFieldState(wrappers[key], errors[key], true, '');
       }
       return result.valid;
     }
 
-    async function checkBackendDuplicate(fieldKey, rawValue) {
-      const endpoint = resolveEndpoint('checkDuplicateEndpoint', '/api/users/check-availability');
-      if (!endpoint) return;
+    async function checkBackendDuplicate(rawValue) {
+      const resolved = resolveEndpoint('checkDuplicateEndpoint', '/api/users/check-availability');
+      if (!resolved.url) return;
+
+      const check = validateContact(rawValue);
+      if (!check.valid) return;
 
       try {
         const cfg = getApiConfig();
-        const payload = fieldKey === 'document'
-          ? { field: 'document', value: onlyDigits(rawValue) }
-          : { field: 'email', value: String(rawValue || '').trim().toLowerCase() };
-
-        const { response, data } = await postJsonWithTimeout(endpoint, payload, cfg.timeoutMs);
+        const payload = {
+          field: check.type,
+          value: check.normalized
+        };
+        const { response, data } = await postJsonWithTimeout(resolved.url, payload, cfg.timeoutMs);
         if (response.status === 409 || (data && data.available === false)) {
-          const msg = fieldKey === 'document'
-            ? 'Este CPF/CNPJ já está cadastrado na plataforma.'
-            : 'Este e-mail já está cadastrado na plataforma.';
-          duplicateConflicts[fieldKey] = (data && data.message) || msg;
-          validateSingleField(fieldKey, true);
+          duplicateConflicts.contact = (data && data.message) || (
+            check.type === 'email'
+              ? 'Este e-mail já está cadastrado.'
+              : 'Este celular já está cadastrado.'
+          );
+          validateSingleField('contact', true);
         } else if (response.ok) {
-          duplicateConflicts[fieldKey] = '';
+          duplicateConflicts.contact = '';
         }
       } catch (_) {
-        // Falha silenciosa na pré-checagem: o backend validará novamente no envio.
+        // Pré-checagem silenciosa: servidor validará novamente no envio.
       }
     }
 
-    // Máscaras em tempo real
-    if (fields.document) {
-      fields.document.addEventListener('input', (e) => {
-        duplicateConflicts.document = '';
-        const masked = formatCpfCnpj(e.target.value);
-        e.target.value = masked;
-        updateDocBadge(masked);
-        if (touched.document) validateSingleField('document', true);
+    if (fields.fullName) {
+      fields.fullName.addEventListener('input', () => {
+        if (touched.fullName) validateSingleField('fullName', true);
+      });
+      fields.fullName.addEventListener('blur', () => {
+        touched.fullName = true;
+        validateSingleField('fullName', true);
+      });
+    }
+
+    if (fields.contact) {
+      fields.contact.addEventListener('input', (e) => {
+        duplicateConflicts.contact = '';
+        const formatted = formatContactInput(e.target.value);
+        if (formatted !== e.target.value) {
+          e.target.value = formatted;
+        }
+        updateContactBadge(e.target.value);
+        if (touched.contact) validateSingleField('contact', true);
       });
 
-      fields.document.addEventListener('blur', () => {
-        touched.document = true;
-        if (validateSingleField('document', true)) {
-          checkBackendDuplicate('document', fields.document.value);
+      fields.contact.addEventListener('blur', () => {
+        touched.contact = true;
+        const type = detectContactType(fields.contact.value);
+        if (type === 'email') {
+          fields.contact.value = fields.contact.value.trim().toLowerCase();
+        } else if (type === 'phone') {
+          const digits = onlyDigits(fields.contact.value);
+          if (digits.length >= 3) fields.contact.value = formatPhone(digits);
+        }
+        updateContactBadge(fields.contact.value);
+        if (validateSingleField('contact', true)) {
+          checkBackendDuplicate(fields.contact.value);
         }
       });
     }
-
-    if (fields.phone) {
-      fields.phone.addEventListener('input', (e) => {
-        e.target.value = formatPhone(e.target.value);
-        if (touched.phone) validateSingleField('phone', true);
-      });
-
-      fields.phone.addEventListener('blur', () => {
-        touched.phone = true;
-        validateSingleField('phone', true);
-      });
-    }
-
-    if (fields.email) {
-      fields.email.addEventListener('input', () => {
-        duplicateConflicts.email = '';
-        if (touched.email) validateSingleField('email', true);
-      });
-
-      fields.email.addEventListener('blur', () => {
-        touched.email = true;
-        fields.email.value = fields.email.value.trim().toLowerCase();
-        if (validateSingleField('email', true)) {
-          checkBackendDuplicate('email', fields.email.value);
-        }
-      });
-    }
-
-    ['fullName', 'companyName'].forEach((key) => {
-      if (!fields[key]) return;
-      fields[key].addEventListener('input', () => {
-        if (touched[key]) validateSingleField(key, true);
-      });
-      fields[key].addEventListener('blur', () => {
-        touched[key] = true;
-        validateSingleField(key, true);
-      });
-    });
 
     if (fields.password) {
       fields.password.addEventListener('input', (e) => {
         updateStrengthMeter(e.target.value);
         if (touched.password) validateSingleField('password', true);
-        if (fields.confirmPassword && (touched.confirmPassword || fields.confirmPassword.value)) {
-          validateSingleField('confirmPassword', true);
-        }
       });
       fields.password.addEventListener('blur', () => {
         touched.password = true;
         validateSingleField('password', true);
-      });
-    }
-
-    if (fields.confirmPassword) {
-      fields.confirmPassword.addEventListener('input', () => {
-        if (touched.confirmPassword || fields.confirmPassword.value.length > 0) {
-          touched.confirmPassword = true;
-          validateSingleField('confirmPassword', true);
-        }
-      });
-      fields.confirmPassword.addEventListener('blur', () => {
-        touched.confirmPassword = true;
-        validateSingleField('confirmPassword', true);
       });
     }
 
@@ -681,28 +728,50 @@
       submitBtn.disabled = loading;
       submitBtn.classList.toggle('is-loading', loading);
       if (submitBtnText) {
-        submitBtnText.textContent = loading ? 'Enviando cadastro...' : 'Cadastrar usuário';
+        submitBtnText.textContent = loading ? 'CADASTRANDO...' : 'CADASTRE-SE';
       }
     }
 
+    function resetRegistrationFormUI() {
+      form.reset();
+      Object.keys(touched).forEach((k) => delete touched[k]);
+      duplicateConflicts.contact = '';
+      updateContactBadge('');
+      updateStrengthMeter('');
+      hideBannerAlert(formAlert);
+      Object.keys(wrappers).forEach((k) => setFieldState(wrappers[k], errors[k], false, ''));
+      if (formContainer) formContainer.style.display = 'block';
+      if (successCard) successCard.classList.remove('is-visible');
+    }
+
     function showSuccessConfirmation(summary) {
+      lastRegisteredContact = summary.contactDisplay;
       if (formContainer) formContainer.style.display = 'none';
       if (successCard) {
-        const setTxt = (id, text) => {
-          const el = document.getElementById(id);
-          if (el) el.textContent = text;
-        };
-        setTxt('successUserName', summary.fullName);
-        setTxt('successUserDoc', formatCpfCnpj(summary.document));
-        setTxt('successUserEmail', summary.email);
-        setTxt('successUserCompany', summary.companyName);
+        const nameEl = document.getElementById('successUserName');
+        const contactEl = document.getElementById('successUserContact');
+        if (nameEl) nameEl.textContent = summary.fullName;
+        if (contactEl) contactEl.textContent = summary.contactDisplay;
         successCard.classList.add('is-visible');
-        successCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
       form.reset();
-      updateDocBadge('');
+      Object.keys(touched).forEach((k) => delete touched[k]);
+      updateContactBadge('');
       updateStrengthMeter('');
       Object.keys(wrappers).forEach((k) => setFieldState(wrappers[k], errors[k], false, ''));
+    }
+
+    if (successFocusLoginBtn) {
+      successFocusLoginBtn.addEventListener('click', () => {
+        focusLoginInput(lastRegisteredContact);
+      });
+    }
+
+    if (registerAnotherBtn) {
+      registerAnotherBtn.addEventListener('click', () => {
+        resetRegistrationFormUI();
+        if (fields.fullName) fields.fullName.focus();
+      });
     }
 
     form.addEventListener('submit', async (e) => {
@@ -711,17 +780,7 @@
 
       hideBannerAlert(formAlert);
 
-      const orderedKeys = [
-        'fullName',
-        'document',
-        'email',
-        'phone',
-        'companyName',
-        'password',
-        'confirmPassword',
-        'acceptTerms'
-      ];
-
+      const orderedKeys = ['fullName', 'contact', 'password', 'acceptTerms'];
       let firstInvalidField = null;
       let invalidCount = 0;
 
@@ -740,42 +799,35 @@
         showBannerAlert(
           formAlert,
           'error',
-          'Verifique os campos destacados',
-          `Encontramos ${invalidCount === 1 ? '1 campo que precisa' : `${invalidCount} campos que precisam`} de atenção antes de concluir seu cadastro.`,
-          Boolean(duplicateConflicts.email || duplicateConflicts.document)
+          'Revise os campos destacados',
+          `Encontramos ${invalidCount === 1 ? '1 campo que precisa' : `${invalidCount} campos que precisam`} de atenção antes de concluir.`,
+          Boolean(duplicateConflicts.contact)
         );
         if (firstInvalidField) firstInvalidField.focus();
         return;
       }
 
-      const docCheck = validateCpfOrCnpj(fields.document.value);
       const nameCheck = validateFullName(fields.fullName.value);
-      const emailCheck = validateEmail(fields.email.value);
-      const phoneCheck = validatePhone(fields.phone.value);
-      const companyCheck = validateCompanyName(fields.companyName.value);
+      const contactCheck = validateContact(fields.contact.value);
 
-      const registerEndpoint = resolveEndpoint('registerEndpoint', '/api/users/register');
-
-      // Sem backend configurado: nunca simular cadastro concluído nem armazenar senha em texto puro
-      if (!registerEndpoint) {
+      const resolved = resolveEndpoint('registerEndpoint', '/api/users/register');
+      if (!resolved.url) {
         showBannerAlert(
           formAlert,
           'warning',
-          'Dados validados — aguardando integração com o backend',
-          'Todos os campos obrigatórios e validações foram aprovados. Como este site está rodando sem servidor backend conectado neste ambiente, o cadastro não foi gravado nem simulado. Configure o endpoint da API para concluir cadastros em produção.',
+          'Dados validados — conecte o servidor para salvar',
+          'Todos os campos foram validados com sucesso. Inicie o servidor local (node serve.js) ou configure ATYLUS_API_CONFIG para registrar sua conta com segurança.',
           false
         );
-        formAlert.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         return;
       }
 
       const payload = {
         fullName: nameCheck.value,
-        document: docCheck.digits,
-        documentType: docCheck.type,
-        email: emailCheck.value,
-        phone: phoneCheck.digits,
-        companyName: companyCheck.value,
+        contact: contactCheck.normalized,
+        contactType: contactCheck.type,
+        email: contactCheck.type === 'email' ? contactCheck.normalized : '',
+        phone: contactCheck.type === 'phone' ? contactCheck.normalized : '',
         password: fields.password.value,
         acceptedTerms: true,
         acceptedTermsAt: new Date().toISOString()
@@ -784,42 +836,37 @@
       setSubmittingState(true);
       try {
         const cfg = getApiConfig();
-        const { response, data } = await postJsonWithTimeout(registerEndpoint, payload, cfg.timeoutMs);
+        const { response, data } = await postJsonWithTimeout(resolved.url, payload, cfg.timeoutMs);
 
         if (response.ok && (!data || data.success !== false)) {
           showSuccessConfirmation({
             fullName: payload.fullName,
-            document: payload.document,
-            email: payload.email,
-            companyName: payload.companyName
+            contactDisplay: contactCheck.display
           });
           return;
         }
 
+        if ((response.status === 404 || response.status === 405) && !resolved.isExplicit) {
+          showBannerAlert(
+            formAlert,
+            'warning',
+            'Dados validados — ambiente estático',
+            'Seus dados foram validados! Como este servidor é apenas estático e não possui rota /api conectada, execute "node serve.js" ou configure ATYLUS_API_CONFIG.',
+            false
+          );
+          return;
+        }
+
         if (response.status === 409) {
-          const code = (data && (data.code || data.field) || '').toString().toLowerCase();
-          const serverMsg = (data && data.message) || '';
-
-          if (code.includes('email')) {
-            duplicateConflicts.email = serverMsg || 'Este e-mail já está cadastrado.';
-            validateSingleField('email', true);
-            fields.email.focus();
-          } else if (code.includes('doc') || code.includes('cpf') || code.includes('cnpj')) {
-            duplicateConflicts.document = serverMsg || 'Este CPF/CNPJ já está cadastrado.';
-            validateSingleField('document', true);
-            fields.document.focus();
-          } else {
-            duplicateConflicts.email = 'Verifique se este e-mail já possui cadastro.';
-            duplicateConflicts.document = 'Verifique se este CPF/CNPJ já possui cadastro.';
-            validateSingleField('email', true);
-            validateSingleField('document', true);
-          }
-
+          const serverMsg = (data && data.message) || 'Este celular ou e-mail já está cadastrado.';
+          duplicateConflicts.contact = serverMsg;
+          validateSingleField('contact', true);
+          if (fields.contact) fields.contact.focus();
           showBannerAlert(
             formAlert,
             'error',
             'Cadastro já existente',
-            serverMsg || 'Já existe um usuário cadastrado com este CPF/CNPJ ou e-mail. Você pode acessar sua conta existente.',
+            serverMsg,
             true
           );
           return;
@@ -845,7 +892,7 @@
           formAlert,
           'error',
           'Erro ao processar o cadastro',
-          (data && data.message) || 'O servidor retornou um erro inesperado. Tente novamente em instantes.',
+          (data && data.message) || 'O servidor retornou um erro inesperado. Tente novamente.',
           false
         );
       } catch (err) {
@@ -856,7 +903,7 @@
           isTimeout ? 'Tempo de resposta excedido' : 'Falha de comunicação com o servidor',
           isTimeout
             ? 'O servidor demorou para responder. Verifique sua conexão e tente novamente.'
-            : 'Não foi possível conectar ao servidor de cadastro. Verifique sua internet ou tente novamente em instantes.',
+            : 'Não foi possível conectar ao servidor de cadastro. Verifique se o servidor está ativo.',
           false
         );
       } finally {
@@ -865,10 +912,16 @@
     });
   }
 
-  function initLoginModal() {
-    const loginModal = document.getElementById('modal-login');
+  /* ========================================================================
+     5. PAINEL ESQUERDO (LOGIN, GOOGLE, ESQUECEU SUA SENHA)
+     ======================================================================== */
+  function initLoginAndRecoveryPanel() {
     const loginForm = document.getElementById('loginModalForm');
-    if (!loginModal || !loginForm) return;
+    const googleBtn = document.getElementById('googleLoginBtn');
+    const openForgotBtn = document.getElementById('openForgotPasswordBtn');
+    const backToLoginBtn = document.getElementById('backToLoginBtn');
+    const forgotForm = document.getElementById('forgotPasswordForm');
+    const logoutDemoBtn = document.getElementById('logoutDemoBtn');
 
     const identifierInput = document.getElementById('loginIdentifier');
     const passwordInput = document.getElementById('loginPassword');
@@ -876,128 +929,261 @@
     const passwordError = document.getElementById('loginPasswordError');
     const loginAlert = document.getElementById('loginModalAlert');
     const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+    const loginSubmitBtnText = document.getElementById('loginSubmitBtnText');
+    const loginSuccessUserLabel = document.getElementById('loginSuccessUserLabel');
 
+    const forgotIdentifier = document.getElementById('forgotIdentifier');
+    const forgotIdentifierError = document.getElementById('forgotIdentifierError');
+    const forgotAlert = document.getElementById('forgotAlert');
+    const forgotSubmitBtn = document.getElementById('forgotSubmitBtn');
+    const forgotSubmitBtnText = document.getElementById('forgotSubmitBtnText');
+
+    // Triggers externos [data-open-login]
     const openLoginTriggers = document.querySelectorAll('[data-open-login]');
     openLoginTriggers.forEach((trigger) => {
       trigger.addEventListener('click', (e) => {
         e.preventDefault();
-        const drawer = document.querySelector('.mobile-nav-drawer');
-        const overlay = document.querySelector('.mobile-overlay');
-        if (drawer && drawer.classList.contains('active')) {
-          drawer.classList.remove('active');
-          if (overlay) overlay.classList.remove('active');
-        }
-        const cadastroModal = document.getElementById('modal-cadastro');
-        if (cadastroModal && cadastroModal.classList.contains('active')) {
-          cadastroModal.classList.remove('active');
-        }
+        closeMobileDrawerIfOpen();
         hideBannerAlert(loginAlert);
-        loginModal.classList.add('active');
-        document.body.style.overflow = 'hidden';
-        if (identifierInput) setTimeout(() => identifierInput.focus(), 50);
+        focusLoginInput();
       });
     });
 
-    const switchToSignupBtn = document.getElementById('switchToCadastroBtn');
-    if (switchToSignupBtn) {
-      switchToSignupBtn.addEventListener('click', () => {
-        loginModal.classList.remove('active');
-        const cadastroModal = document.getElementById('modal-cadastro');
-        if (cadastroModal) {
-          cadastroModal.classList.add('active');
-          document.body.style.overflow = 'hidden';
-        } else {
-          document.body.style.overflow = '';
+    // Botão Google
+    if (googleBtn) {
+      googleBtn.addEventListener('click', () => {
+        hideBannerAlert(loginAlert);
+        const cfg = getApiConfig();
+        const oauthUrl = (cfg.googleAuthUrl || '').trim();
+        if (oauthUrl) {
+          window.location.href = oauthUrl;
+          return;
         }
-        const fullNameInput = document.getElementById('fullName');
-        if (fullNameInput) setTimeout(() => fullNameInput.focus(), 50);
+        showBannerAlert(
+          loginAlert,
+          'info',
+          'Login com Google disponível via OAuth',
+          'Conecte seu Client ID / rota OAuth em ATYLUS_API_CONFIG.googleAuthUrl para autenticar com 1 clique, ou entre abaixo com seu e-mail e senha.',
+          false
+        );
+        if (identifierInput) identifierInput.focus();
       });
     }
 
-    loginForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      hideBannerAlert(loginAlert);
+    // Troca para tela "Esqueceu sua senha?"
+    if (openForgotBtn) {
+      openForgotBtn.addEventListener('click', () => {
+        hideBannerAlert(forgotAlert);
+        if (forgotIdentifier && identifierInput && identifierInput.value.trim()) {
+          forgotIdentifier.value = identifierInput.value.trim();
+        }
+        switchLeftPaneView('forgotPasswordView');
+        if (forgotIdentifier) setTimeout(() => forgotIdentifier.focus(), 50);
+      });
+    }
 
-      const rawId = (identifierInput ? identifierInput.value : '').trim();
-      const pwd = passwordInput ? passwordInput.value : '';
+    // Volta para login principal
+    if (backToLoginBtn) {
+      backToLoginBtn.addEventListener('click', () => {
+        hideBannerAlert(loginAlert);
+        switchLeftPaneView('loginMainView');
+        if (identifierInput) setTimeout(() => identifierInput.focus(), 50);
+      });
+    }
 
-      let idValid = false;
-      let idErrorMsg = '';
-      if (!rawId) {
-        idErrorMsg = 'Informe seu e-mail, CPF ou CNPJ.';
-      } else if (rawId.includes('@')) {
-        const emailCheck = validateEmail(rawId);
-        idValid = emailCheck.valid;
-        idErrorMsg = emailCheck.error;
-      } else {
-        const docCheck = validateCpfOrCnpj(rawId);
-        idValid = docCheck.valid;
-        idErrorMsg = docCheck.valid ? '' : 'Informe um e-mail, CPF ou CNPJ válido.';
-      }
+    // Sair / Trocar conta
+    if (logoutDemoBtn) {
+      logoutDemoBtn.addEventListener('click', () => {
+        if (loginForm) loginForm.reset();
+        hideBannerAlert(loginAlert);
+        switchLeftPaneView('loginMainView');
+        if (identifierInput) setTimeout(() => identifierInput.focus(), 50);
+      });
+    }
 
-      const idWrapper = identifierInput ? identifierInput.closest('.cadastro-field') : null;
-      const pwdWrapper = passwordInput ? passwordInput.closest('.cadastro-field') : null;
-      setFieldState(idWrapper, identifierError, idValid, idErrorMsg);
+    // Submissão do formulário de Login
+    if (loginForm) {
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        hideBannerAlert(loginAlert);
 
-      const pwdValid = Boolean(pwd && pwd.trim());
-      setFieldState(pwdWrapper, passwordError, pwdValid, pwdValid ? '' : 'Informe sua senha.');
+        const rawId = identifierInput ? identifierInput.value.trim() : '';
+        const pwd = passwordInput ? passwordInput.value : '';
 
-      if (!idValid || !pwdValid) {
-        if (!idValid && identifierInput) identifierInput.focus();
-        else if (passwordInput) passwordInput.focus();
-        return;
-      }
+        const idCheck = validateLoginIdentifier(rawId);
+        const pwdValid = Boolean(pwd && pwd.trim());
 
-      const loginEndpoint = resolveEndpoint('loginEndpoint', '/api/auth/login');
-      if (!loginEndpoint) {
-        showBannerAlert(
-          loginAlert,
-          'warning',
-          'Acesso aguardando integração com o backend',
-          'A interface de acesso está pronta, porém o servidor de autenticação ainda não está conectado neste ambiente estático.',
-          false
-        );
-        return;
-      }
+        const idWrapper = identifierInput ? identifierInput.closest('.split-field') : null;
+        const pwdWrapper = passwordInput ? passwordInput.closest('.split-field') : null;
+        setFieldState(idWrapper, identifierError, idCheck.valid, idCheck.error);
+        setFieldState(pwdWrapper, passwordError, pwdValid, pwdValid ? '' : 'Informe sua senha.');
 
-      if (loginSubmitBtn) loginSubmitBtn.disabled = true;
-      try {
-        const cfg = getApiConfig();
-        const identifier = rawId.includes('@') ? rawId.toLowerCase() : onlyDigits(rawId);
-        const { response, data } = await postJsonWithTimeout(loginEndpoint, { identifier, password: pwd }, cfg.timeoutMs);
-
-        if (response.ok && (!data || data.success !== false)) {
-          showBannerAlert(
-            loginAlert,
-            'success',
-            'Autenticação realizada',
-            'Acesso confirmado. Redirecionando...',
-            false
-          );
-          if (data && data.redirectUrl) {
-            window.location.href = data.redirectUrl;
-          }
+        if (!idCheck.valid || !pwdValid) {
+          if (!idCheck.valid && identifierInput) identifierInput.focus();
+          else if (passwordInput) passwordInput.focus();
           return;
         }
 
-        showBannerAlert(
-          loginAlert,
-          'error',
-          'Não foi possível acessar',
-          (data && data.message) || 'E-mail/CPF/CNPJ ou senha inválidos.',
-          false
-        );
-      } catch (_) {
-        showBannerAlert(
-          loginAlert,
-          'error',
-          'Erro de comunicação',
-          'Não foi possível conectar ao servidor de autenticação.',
-          false
-        );
-      } finally {
-        if (loginSubmitBtn) loginSubmitBtn.disabled = false;
-      }
-    });
+        const resolved = resolveEndpoint('loginEndpoint', '/api/auth/login');
+        if (!resolved.url) {
+          showBannerAlert(
+            loginAlert,
+            'warning',
+            'Acesso aguardando servidor conectado',
+            'Os dados de login foram validados. Inicie "node serve.js" ou configure ATYLUS_API_CONFIG para autenticar.',
+            false
+          );
+          return;
+        }
+
+        if (loginSubmitBtn) {
+          loginSubmitBtn.disabled = true;
+          loginSubmitBtn.classList.add('is-loading');
+        }
+        if (loginSubmitBtnText) loginSubmitBtnText.textContent = 'Entrando...';
+
+        try {
+          const cfg = getApiConfig();
+          const { response, data } = await postJsonWithTimeout(
+            resolved.url,
+            { identifier: idCheck.normalized, password: pwd },
+            cfg.timeoutMs
+          );
+
+          if (response.ok && (!data || data.success !== false)) {
+            if (data && data.redirectUrl) {
+              window.location.href = data.redirectUrl;
+              return;
+            }
+            const userLabel = (data && data.user && (data.user.fullName || data.user.contact)) || rawId;
+            if (loginSuccessUserLabel) loginSuccessUserLabel.textContent = userLabel;
+            switchLeftPaneView('loginSuccessView');
+            return;
+          }
+
+          if ((response.status === 404 || response.status === 405) && !resolved.isExplicit) {
+            showBannerAlert(
+              loginAlert,
+              'warning',
+              'Ambiente estático sem API ativa',
+              'Para autenticar usuários localmente, execute "node serve.js" ou configure ATYLUS_API_CONFIG.',
+              false
+            );
+            return;
+          }
+
+          showBannerAlert(
+            loginAlert,
+            'error',
+            'Não foi possível acessar',
+            (data && data.message) || 'Usuário/e-mail ou senha inválidos.',
+            false
+          );
+        } catch (_) {
+          showBannerAlert(
+            loginAlert,
+            'error',
+            'Erro de comunicação',
+            'Não foi possível conectar ao servidor de autenticação.',
+            false
+          );
+        } finally {
+          if (loginSubmitBtn) {
+            loginSubmitBtn.disabled = false;
+            loginSubmitBtn.classList.remove('is-loading');
+          }
+          if (loginSubmitBtnText) loginSubmitBtnText.textContent = 'Entrar';
+        }
+      });
+    }
+
+    // Submissão do formulário "Esqueceu sua senha?"
+    if (forgotForm) {
+      forgotForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        hideBannerAlert(forgotAlert);
+
+        const rawId = forgotIdentifier ? forgotIdentifier.value.trim() : '';
+        const idCheck = validateLoginIdentifier(rawId);
+        const wrapper = forgotIdentifier ? forgotIdentifier.closest('.split-field') : null;
+        setFieldState(wrapper, forgotIdentifierError, idCheck.valid, idCheck.error);
+
+        if (!idCheck.valid) {
+          if (forgotIdentifier) forgotIdentifier.focus();
+          return;
+        }
+
+        const resolved = resolveEndpoint('forgotPasswordEndpoint', '/api/auth/forgot-password');
+        if (!resolved.url) {
+          showBannerAlert(
+            forgotAlert,
+            'info',
+            'Solicitação validada',
+            'Em ambiente estático sem servidor de e-mail, fale com nosso suporte no WhatsApp (21) 97315-8363 ou inicie "node serve.js".',
+            false
+          );
+          return;
+        }
+
+        if (forgotSubmitBtn) {
+          forgotSubmitBtn.disabled = true;
+          forgotSubmitBtn.classList.add('is-loading');
+        }
+        if (forgotSubmitBtnText) forgotSubmitBtnText.textContent = 'Enviando...';
+
+        try {
+          const cfg = getApiConfig();
+          const { response, data } = await postJsonWithTimeout(
+            resolved.url,
+            { identifier: idCheck.normalized },
+            cfg.timeoutMs
+          );
+
+          if (response.ok && (!data || data.success !== false)) {
+            showBannerAlert(
+              forgotAlert,
+              'success',
+              'Instruções enviadas',
+              (data && data.message) || 'Se encontrarmos uma conta com este contato, enviaremos as orientações de recuperação.',
+              false
+            );
+            return;
+          }
+
+          if ((response.status === 404 || response.status === 405) && !resolved.isExplicit) {
+            showBannerAlert(
+              forgotAlert,
+              'info',
+              'Suporte direto no WhatsApp',
+              'Este ambiente estático não envia e-mails. Para redefinir seu acesso, chame no WhatsApp (21) 97315-8363.',
+              false
+            );
+            return;
+          }
+
+          showBannerAlert(
+            forgotAlert,
+            'error',
+            'Não foi possível enviar',
+            (data && data.message) || 'Tente novamente em alguns instantes.',
+            false
+          );
+        } catch (_) {
+          showBannerAlert(
+            forgotAlert,
+            'error',
+            'Erro de comunicação',
+            'Não foi possível conectar ao servidor. Tente novamente em instantes.',
+            false
+          );
+        } finally {
+          if (forgotSubmitBtn) {
+            forgotSubmitBtn.disabled = false;
+            forgotSubmitBtn.classList.remove('is-loading');
+          }
+          if (forgotSubmitBtnText) forgotSubmitBtnText.textContent = 'Enviar recuperação';
+        }
+      });
+    }
   }
 })(typeof window !== 'undefined' ? window : globalThis);

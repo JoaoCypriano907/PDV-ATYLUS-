@@ -171,6 +171,11 @@ function initModals() {
   const modalTriggers = document.querySelectorAll('[data-open-modal]');
   const modals = document.querySelectorAll('.modal-backdrop');
 
+  function syncBodyScrollLock() {
+    const stillOpen = document.querySelector('.modal-backdrop.active');
+    document.body.style.overflow = stillOpen ? 'hidden' : '';
+  }
+
   modalTriggers.forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
@@ -188,7 +193,7 @@ function initModals() {
     closeBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         modal.classList.remove('active');
-        document.body.style.overflow = '';
+        syncBodyScrollLock();
       });
     });
 
@@ -196,20 +201,26 @@ function initModals() {
     modal.addEventListener('click', (e) => {
       if (e.target === modal) {
         modal.classList.remove('active');
-        document.body.style.overflow = '';
+        syncBodyScrollLock();
       }
     });
   });
 
-  // Global ESC listener
+  // Global ESC listener: closes topmost active modal first
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      const topActive = document.querySelector('.modal-backdrop--top.active');
+      if (topActive) {
+        topActive.classList.remove('active');
+        syncBodyScrollLock();
+        return;
+      }
       modals.forEach(modal => {
         if (modal.classList.contains('active')) {
           modal.classList.remove('active');
-          document.body.style.overflow = '';
         }
       });
+      syncBodyScrollLock();
     }
   });
 }

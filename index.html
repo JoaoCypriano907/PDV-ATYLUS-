@@ -30,7 +30,7 @@
   <!-- Stylesheets -->
   <link rel="stylesheet" href="css/style.css?v=8">
   <link rel="stylesheet" href="css/responsive.css?v=8">
-  <link rel="stylesheet" href="css/cadastro.css?v=3">
+  <link rel="stylesheet" href="css/cadastro.css?v=4">
 </head>
 <body>
 
@@ -1812,434 +1812,445 @@
   </a>
 
   <!-- ==========================================================================
-       MODAL: CADASTRO DE USUÁRIO (ABERTO PELO BOTÃO FAZER CADASTRO GRATUITAMENTE)
+       MODAL: ACESSO & CADASTRO DE USUÁRIO (SPLIT VISUAL ATYLUS PDV)
        ========================================================================== -->
   <div class="modal-backdrop" id="modal-cadastro" role="dialog" aria-modal="true" aria-labelledby="cadastroModalTitle">
-    <div class="atylus-modal-dialog atylus-modal-dialog--wide">
-      <button type="button" class="atylus-modal-close" data-modal-close aria-label="Fechar cadastro de usuário">✕</button>
+    <div class="atylus-modal-dialog atylus-modal-dialog--split">
+      <button type="button" class="atylus-modal-close atylus-modal-close--split" data-modal-close aria-label="Fechar janela de cadastro">✕</button>
 
-      <div id="cadastroFormContainer">
-        <div class="cadastro-card-header" style="padding-right: 34px;">
-          <div>
-            <span style="display: inline-block; background: var(--blue-subtle); color: var(--blue-hover); font-family: var(--font-display); font-size: 0.72rem; font-weight: 800; padding: 4px 12px; border-radius: 9999px; margin-bottom: 8px;">
-              CADASTRO GRATUITO
-            </span>
-            <h3 class="cadastro-card-title" id="cadastroModalTitle">Cadastro de Usuário</h3>
-            <p class="cadastro-card-desc">Preencha os campos abaixo para criar sua conta no Atylus PDV.</p>
-          </div>
-          <span class="cadastro-security-pill">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-            Dados protegidos
-          </span>
-        </div>
-
-        <!-- Alerta Geral do Formulário -->
-        <div id="cadastroFormAlert" class="form-alert" role="alert" aria-live="polite">
-          <div class="form-alert-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="8" x2="12" y2="12"></line>
-              <line x1="12" y1="16" x2="12.01" y2="16"></line>
-            </svg>
-          </div>
-          <div class="form-alert-content">
-            <strong class="form-alert-title"></strong>
-            <span class="form-alert-message"></span>
-            <div style="margin-top: 8px;">
-              <button type="button" class="link-action-btn form-alert-login-btn" data-open-login style="display: none;">
-                Acessar minha conta agora →
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <form id="cadastroForm" novalidate autocomplete="on">
-          <div class="cadastro-form-grid">
-
-            <!-- Nome completo -->
-            <div class="cadastro-field cadastro-field--full">
-              <div class="cadastro-label-row">
-                <label class="cadastro-label" for="fullName">
-                  Nome completo <span class="required-mark" aria-hidden="true">*</span>
-                </label>
-              </div>
-              <div class="input-control-wrap">
-                <input
-                  type="text"
-                  id="fullName"
-                  name="fullName"
-                  class="cadastro-input"
-                  placeholder="Ex.: Maria Aparecida Silva"
-                  autocomplete="name"
-                  maxlength="120"
-                  required
-                  aria-describedby="fullNameError"
-                >
-              </div>
-              <span class="field-error-msg" id="fullNameError" role="alert"></span>
-            </div>
-
-            <!-- CPF ou CNPJ -->
-            <div class="cadastro-field">
-              <div class="cadastro-label-row">
-                <label class="cadastro-label" for="document">
-                  CPF ou CNPJ <span class="required-mark" aria-hidden="true">*</span>
-                </label>
-                <span class="doc-type-badge is-hidden" id="docTypeBadge">CPF</span>
-              </div>
-              <div class="input-control-wrap">
-                <input
-                  type="text"
-                  id="document"
-                  name="document"
-                  class="cadastro-input"
-                  placeholder="000.000.000-00 ou 00.000.000/0000-00"
-                  inputmode="numeric"
-                  maxlength="18"
-                  required
-                  aria-describedby="documentHint documentError"
-                >
-              </div>
-              <span class="field-hint" id="documentHint">Aceita CPF (11 dígitos) ou CNPJ (14 dígitos).</span>
-              <span class="field-error-msg" id="documentError" role="alert"></span>
-            </div>
-
-            <!-- Telefone / WhatsApp -->
-            <div class="cadastro-field">
-              <div class="cadastro-label-row">
-                <label class="cadastro-label" for="phone">
-                  Telefone / WhatsApp <span class="required-mark" aria-hidden="true">*</span>
-                </label>
-              </div>
-              <div class="input-control-wrap">
-                <input
-                  type="tel"
-                  id="phone"
-                  name="phone"
-                  class="cadastro-input"
-                  placeholder="(21) 99999-9999"
-                  inputmode="tel"
-                  autocomplete="tel-national"
-                  maxlength="15"
-                  required
-                  aria-describedby="phoneHint phoneError"
-                >
-              </div>
-              <span class="field-hint" id="phoneHint">Número com DDD para contato e suporte.</span>
-              <span class="field-error-msg" id="phoneError" role="alert"></span>
-            </div>
-
-            <!-- E-mail -->
-            <div class="cadastro-field cadastro-field--full">
-              <div class="cadastro-label-row">
-                <label class="cadastro-label" for="email">
-                  E-mail <span class="required-mark" aria-hidden="true">*</span>
-                </label>
-              </div>
-              <div class="input-control-wrap">
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  class="cadastro-input"
-                  placeholder="contato@sualoja.com.br"
-                  autocomplete="email"
-                  maxlength="254"
-                  required
-                  aria-describedby="emailError"
-                >
-              </div>
-              <span class="field-error-msg" id="emailError" role="alert"></span>
-            </div>
-
-            <!-- Nome da empresa -->
-            <div class="cadastro-field cadastro-field--full">
-              <div class="cadastro-label-row">
-                <label class="cadastro-label" for="companyName">
-                  Nome da empresa <span class="required-mark" aria-hidden="true">*</span>
-                </label>
-              </div>
-              <div class="input-control-wrap">
-                <input
-                  type="text"
-                  id="companyName"
-                  name="companyName"
-                  class="cadastro-input"
-                  placeholder="Ex.: Mercadinho Bom Preço Ltda"
-                  autocomplete="organization"
-                  maxlength="120"
-                  required
-                  aria-describedby="companyNameError"
-                >
-              </div>
-              <span class="field-error-msg" id="companyNameError" role="alert"></span>
-            </div>
-
-            <!-- Senha -->
-            <div class="cadastro-field">
-              <div class="cadastro-label-row">
-                <label class="cadastro-label" for="password">
-                  Senha <span class="required-mark" aria-hidden="true">*</span>
-                </label>
-              </div>
-              <div class="input-control-wrap">
-                <input
-                  type="password"
-                  id="password"
-                  name="password"
-                  class="cadastro-input cadastro-input--with-toggle"
-                  placeholder="Mínimo 8 caracteres"
-                  autocomplete="new-password"
-                  maxlength="128"
-                  required
-                  aria-describedby="passwordStrengthWrap passwordError"
-                >
-                <button
-                  type="button"
-                  class="password-toggle-btn"
-                  data-toggle-password="password"
-                  aria-label="Visualizar senha"
-                  aria-pressed="false"
-                >
-                  <svg class="icon-eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                    <circle cx="12" cy="12" r="3"></circle>
-                  </svg>
-                  <svg class="icon-eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
-                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
-                    <line x1="1" y1="1" x2="23" y2="23"></line>
-                  </svg>
-                </button>
-              </div>
-
-              <div class="password-strength-wrap" id="passwordStrengthWrap" data-strength="none">
-                <div class="password-strength-bars" aria-hidden="true">
-                  <span class="strength-bar"></span>
-                  <span class="strength-bar"></span>
-                  <span class="strength-bar"></span>
-                </div>
-                <div class="password-strength-label">
-                  <span>Use letras e números (mín. 8 dígitos)</span>
-                  <span class="password-strength-text" id="passwordStrengthText">Aguardando</span>
-                </div>
-              </div>
-              <span class="field-error-msg" id="passwordError" role="alert"></span>
-            </div>
-
-            <!-- Confirmar senha -->
-            <div class="cadastro-field">
-              <div class="cadastro-label-row">
-                <label class="cadastro-label" for="confirmPassword">
-                  Confirmar senha <span class="required-mark" aria-hidden="true">*</span>
-                </label>
-              </div>
-              <div class="input-control-wrap">
-                <input
-                  type="password"
-                  id="confirmPassword"
-                  name="confirmPassword"
-                  class="cadastro-input cadastro-input--with-toggle"
-                  placeholder="Repita a senha"
-                  autocomplete="new-password"
-                  maxlength="128"
-                  required
-                  aria-describedby="confirmPasswordError"
-                >
-                <button
-                  type="button"
-                  class="password-toggle-btn"
-                  data-toggle-password="confirmPassword"
-                  aria-label="Visualizar confirmação de senha"
-                  aria-pressed="false"
-                >
-                  <svg class="icon-eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                    <circle cx="12" cy="12" r="3"></circle>
-                  </svg>
-                  <svg class="icon-eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
-                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
-                    <line x1="1" y1="1" x2="23" y2="23"></line>
-                  </svg>
-                </button>
-              </div>
-              <span class="field-success-msg" id="confirmPasswordSuccess">✓ As senhas conferem</span>
-              <span class="field-error-msg" id="confirmPasswordError" role="alert"></span>
-            </div>
-
-            <!-- Termos de Uso e Política de Privacidade -->
-            <div class="cadastro-field cadastro-field--full">
-              <div class="terms-consent-box">
-                <label class="terms-checkbox-label" for="acceptTerms">
-                  <input
-                    type="checkbox"
-                    id="acceptTerms"
-                    name="acceptTerms"
-                    class="terms-checkbox-input"
-                    required
-                    aria-describedby="acceptTermsError"
-                  >
-                  <span>
-                    Li e aceito os
-                    <a href="#modal-termos" class="terms-inline-link" data-open-modal="modal-termos">Termos de Uso</a>
-                    e a
-                    <a href="#modal-privacidade" class="terms-inline-link" data-open-modal="modal-privacidade">Política de Privacidade</a>
-                    do Atylus PDV. <span class="required-mark" aria-hidden="true">*</span>
-                  </span>
-                </label>
-              </div>
-              <span class="field-error-msg" id="acceptTermsError" role="alert"></span>
-            </div>
-          </div>
-
-          <div class="cadastro-submit-wrap">
-            <button type="submit" class="btn-cadastro-submit" id="cadastroSubmitBtn">
-              <span class="btn-spinner" aria-hidden="true"></span>
-              <span id="cadastroSubmitBtnText">Cadastrar usuário</span>
-            </button>
-
-            <div class="cadastro-form-footer">
-              Já possui cadastro?
-              <button type="button" class="link-action-btn" data-open-login>
-                Acessar minha conta
-              </button>
-            </div>
-          </div>
-        </form>
-      </div>
-
-      <!-- Tela de Confirmação (exibida exclusivamente após retorno de sucesso real do backend) -->
-      <div class="cadastro-success-card" id="cadastroSuccessCard" aria-live="polite">
-        <div class="success-check-badge" aria-hidden="true">✓</div>
-        <span class="success-pill">CADASTRO REALIZADO COM SUCESSO</span>
-        <h3 class="success-title">Conta criada no Atylus PDV!</h3>
-        <p class="success-subtitle">
-          Seu usuário foi registrado com segurança. Confira o resumo dos dados cadastrados abaixo:
-        </p>
-
-        <div class="success-summary-box">
-          <div class="success-summary-row">
-            <span>Nome completo</span>
-            <strong id="successUserName"></strong>
-          </div>
-          <div class="success-summary-row">
-            <span>CPF / CNPJ</span>
-            <strong id="successUserDoc"></strong>
-          </div>
-          <div class="success-summary-row">
-            <span>E-mail</span>
-            <strong id="successUserEmail"></strong>
-          </div>
-          <div class="success-summary-row">
-            <span>Empresa</span>
-            <strong id="successUserCompany"></strong>
-          </div>
-        </div>
-
-        <div class="success-actions-row">
-          <button type="button" class="btn-blue-buy" data-open-login>
-            Acessar minha conta
-          </button>
-          <a href="checkout.html" class="btn-blue-outline">
-            Adquirir Licença Vitalícia
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==========================================================================
-       MODAL: ACESSAR MINHA CONTA (PARA QUEM JÁ POSSUI CADASTRO)
-       ========================================================================== -->
-  <div class="modal-backdrop" id="modal-login" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
-    <div class="atylus-modal-dialog atylus-modal-dialog--compact">
-      <button type="button" class="atylus-modal-close" data-modal-close aria-label="Fechar janela de acesso">✕</button>
-      <span style="display: inline-block; background: var(--blue-subtle); color: var(--blue-hover); font-family: var(--font-display); font-size: 0.72rem; font-weight: 800; padding: 4px 12px; border-radius: 9999px; margin-bottom: 10px;">
-        ÁREA DO USUÁRIO
-      </span>
-      <h3 class="atylus-modal-title" id="loginModalTitle">Acessar minha conta</h3>
-      <p class="atylus-modal-subtitle">
-        Entre com seu e-mail ou CPF/CNPJ e sua senha cadastrada no Atylus PDV.
-      </p>
-
-      <div id="loginModalAlert" class="form-alert" role="alert" aria-live="polite">
-        <div class="form-alert-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="12" y1="8" x2="12" y2="12"></line>
-            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      <div class="cadastro-split-card">
+        <!-- COLUNA ESQUERDA: LOGIN / BEM-VINDO DE VOLTA -->
+        <div class="split-login-pane">
+          <!-- Onda azul decorativa no canto inferior direito -->
+          <svg class="split-login-bg-wave" viewBox="0 0 460 165" fill="none" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M90 165C195 148 310 92 460 22V165H90Z" fill="#DCEAFF"/>
+            <path d="M235 165C322 142 396 98 460 56V165H235Z" fill="#0057FF"/>
           </svg>
-        </div>
-        <div class="form-alert-content">
-          <strong class="form-alert-title"></strong>
-          <span class="form-alert-message"></span>
-        </div>
-      </div>
+          <!-- Marca d'água carrinho no canto inferior esquerdo -->
+          <svg class="split-login-bg-cart" viewBox="0 0 120 100" fill="none" aria-hidden="true">
+            <path d="M8 14H24L34 62H92L104 26H30" stroke="#93C5FD" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M32 42H98" stroke="#93C5FD" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="42" cy="80" r="8" stroke="#93C5FD" stroke-width="5"/>
+            <circle cx="84" cy="80" r="8" stroke="#93C5FD" stroke-width="5"/>
+          </svg>
 
-      <form id="loginModalForm" class="login-modal-form" novalidate>
-        <div class="cadastro-field">
-          <div class="cadastro-label-row">
-            <label class="cadastro-label" for="loginIdentifier">E-mail ou CPF/CNPJ</label>
-          </div>
-          <div class="input-control-wrap">
-            <input
-              type="text"
-              id="loginIdentifier"
-              name="loginIdentifier"
-              class="cadastro-input"
-              placeholder="seu@email.com ou CPF/CNPJ"
-              autocomplete="username"
-              required
-              aria-describedby="loginIdentifierError"
-            >
-          </div>
-          <span class="field-error-msg" id="loginIdentifierError" role="alert"></span>
-        </div>
-
-        <div class="cadastro-field">
-          <div class="cadastro-label-row">
-            <label class="cadastro-label" for="loginPassword">Senha</label>
-          </div>
-          <div class="input-control-wrap">
-            <input
-              type="password"
-              id="loginPassword"
-              name="loginPassword"
-              class="cadastro-input cadastro-input--with-toggle"
-              placeholder="Digite sua senha"
-              autocomplete="current-password"
-              required
-              aria-describedby="loginPasswordError"
-            >
-            <button
-              type="button"
-              class="password-toggle-btn"
-              data-toggle-password="loginPassword"
-              aria-label="Visualizar senha de acesso"
-              aria-pressed="false"
-            >
-              <svg class="icon-eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                <circle cx="12" cy="12" r="3"></circle>
+          <div class="split-login-content">
+            <!-- Logo Atylus PDV -->
+            <div class="split-brand-logo-wrap">
+              <svg class="split-brand-logo-svg" viewBox="0 0 280 96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Atylus PDV">
+                <g transform="translate(8, 10)">
+                  <line x1="2" y1="14" x2="20" y2="14" stroke="#0066FF" stroke-width="4.2" stroke-linecap="round"/>
+                  <line x1="7" y1="26" x2="24" y2="26" stroke="#0066FF" stroke-width="3.6" stroke-linecap="round"/>
+                  <line x1="12" y1="38" x2="27" y2="38" stroke="#0066FF" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M20 8H33L42 52H82L91 20H37" stroke="#0055E6" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M40 35H86" stroke="#0066FF" stroke-width="4.2" stroke-linecap="round"/>
+                  <circle cx="48" cy="66" r="7.2" fill="#FFFFFF" stroke="#0055E6" stroke-width="4.2"/>
+                  <circle cx="77" cy="66" r="7.2" fill="#FFFFFF" stroke="#0055E6" stroke-width="4.2"/>
+                </g>
+                <text x="112" y="54" fill="#091D4F" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="900" font-style="italic" font-size="44" letter-spacing="-1.5">Atylus</text>
+                <g transform="translate(174, 60) skewX(-8)">
+                  <rect x="0" y="0" width="84" height="28" rx="9" fill="#0062FF"/>
+                  <text x="42" y="21" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="900" font-style="italic" font-size="19" letter-spacing="0.5">PDV</text>
+                </g>
               </svg>
-              <svg class="icon-eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
-                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
-                <line x1="1" y1="1" x2="23" y2="23"></line>
-              </svg>
-            </button>
+            </div>
+
+            <h3 class="split-login-heading" id="cadastroModalTitle">BEM-VINDO DE VOLTA!</h3>
+
+            <!-- View Principal de Login -->
+            <div class="split-subview is-active" id="loginMainView">
+              <div class="split-divider-or">OU</div>
+
+              <button type="button" class="btn-google-login" id="googleLoginBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                  <path fill="#FBBC05" d="M5.27 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+                  <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+                </svg>
+                <span>Fazer login com o Google</span>
+              </button>
+
+              <div class="split-divider-or">OU</div>
+
+              <div id="loginModalAlert" class="form-alert" role="alert" aria-live="polite">
+                <div class="form-alert-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                  </svg>
+                </div>
+                <div class="form-alert-content">
+                  <strong class="form-alert-title"></strong>
+                  <span class="form-alert-message"></span>
+                </div>
+              </div>
+
+              <form id="loginModalForm" class="split-login-form" novalidate>
+                <div class="split-field">
+                  <div class="split-input-wrap split-input-wrap--light">
+                    <span class="split-input-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.34 0-10 1.67-10 5v3h20v-3c0-3.33-6.66-5-10-5z"/>
+                      </svg>
+                    </span>
+                    <input
+                      type="text"
+                      id="loginIdentifier"
+                      name="loginIdentifier"
+                      class="split-input"
+                      placeholder="E-mail ou nome de usuário"
+                      aria-label="E-mail ou nome de usuário"
+                      autocomplete="username"
+                      required
+                      aria-describedby="loginIdentifierError"
+                    >
+                  </div>
+                  <span class="split-field-error split-field-error--light" id="loginIdentifierError" role="alert"></span>
+                </div>
+
+                <div class="split-field">
+                  <div class="split-input-wrap split-input-wrap--light">
+                    <span class="split-input-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                      </svg>
+                    </span>
+                    <input
+                      type="password"
+                      id="loginPassword"
+                      name="loginPassword"
+                      class="split-input split-input--with-toggle"
+                      placeholder="Senha"
+                      aria-label="Senha de acesso"
+                      autocomplete="current-password"
+                      required
+                      aria-describedby="loginPasswordError"
+                    >
+                    <button
+                      type="button"
+                      class="password-toggle-btn"
+                      data-toggle-password="loginPassword"
+                      aria-label="Visualizar senha de acesso"
+                      aria-pressed="false"
+                    >
+                      <svg class="icon-eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                      </svg>
+                      <svg class="icon-eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                        <line x1="1" y1="1" x2="23" y2="23"></line>
+                      </svg>
+                    </button>
+                  </div>
+                  <span class="split-field-error split-field-error--light" id="loginPasswordError" role="alert"></span>
+                </div>
+
+                <button type="submit" class="btn-split-login-submit" id="loginSubmitBtn">
+                  <span class="btn-spinner" aria-hidden="true"></span>
+                  <span id="loginSubmitBtnText">Entrar</span>
+                </button>
+              </form>
+
+              <div class="split-forgot-wrap">
+                <div>Esqueceu sua senha?</div>
+                <button type="button" class="split-forgot-link" id="openForgotPasswordBtn">
+                  Clique aqui.
+                </button>
+              </div>
+            </div>
+
+            <!-- View Recuperar Senha -->
+            <div class="split-subview" id="forgotPasswordView">
+              <p class="split-recovery-desc">
+                Informe o e-mail, celular ou nome de usuário cadastrado para enviarmos as instruções de recuperação.
+              </p>
+
+              <div id="forgotAlert" class="form-alert" role="alert" aria-live="polite">
+                <div class="form-alert-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                  </svg>
+                </div>
+                <div class="form-alert-content">
+                  <strong class="form-alert-title"></strong>
+                  <span class="form-alert-message"></span>
+                </div>
+              </div>
+
+              <form id="forgotPasswordForm" class="split-login-form" novalidate>
+                <div class="split-field">
+                  <div class="split-input-wrap split-input-wrap--light">
+                    <span class="split-input-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+                      </svg>
+                    </span>
+                    <input
+                      type="text"
+                      id="forgotIdentifier"
+                      name="forgotIdentifier"
+                      class="split-input"
+                      placeholder="E-mail, celular ou usuário"
+                      aria-label="E-mail, celular ou usuário para recuperação"
+                      required
+                      aria-describedby="forgotIdentifierError"
+                    >
+                  </div>
+                  <span class="split-field-error split-field-error--light" id="forgotIdentifierError" role="alert"></span>
+                </div>
+
+                <button type="submit" class="btn-split-login-submit" id="forgotSubmitBtn">
+                  <span class="btn-spinner" aria-hidden="true"></span>
+                  <span id="forgotSubmitBtnText">Enviar recuperação</span>
+                </button>
+              </form>
+
+              <button type="button" class="split-back-btn" id="backToLoginBtn">
+                ← Voltar para o login
+              </button>
+            </div>
+
+            <!-- View Sessão Autenticada -->
+            <div class="split-subview" id="loginSuccessView" aria-live="polite">
+              <div class="split-login-success-box">
+                <div class="split-login-success-badge" aria-hidden="true">✓</div>
+                <h4 style="font-family: var(--font-display); font-weight: 900; font-size: 1.15rem; color: #081a4b;">
+                  Acesso confirmado!
+                </h4>
+                <p style="font-size: 0.86rem; color: #475569; margin-top: 4px;">
+                  Você entrou com segurança na plataforma Atylus PDV.
+                </p>
+                <div class="split-login-user-pill" id="loginSuccessUserLabel"></div>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                  <a href="checkout.html" class="btn-split-login-submit" style="text-decoration: none;">
+                    Adquirir Licença Vitalícia
+                  </a>
+                  <button type="button" class="split-back-btn" id="logoutDemoBtn">
+                    Entrar com outra conta
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
-          <span class="field-error-msg" id="loginPasswordError" role="alert"></span>
         </div>
 
-        <button type="submit" class="btn-cadastro-submit" id="loginSubmitBtn">
-          Entrar na conta
-        </button>
-      </form>
+        <!-- COLUNA DIREITA: CADASTRO AZUL ROYAL -->
+        <div class="split-register-pane">
+          <!-- Facetas geométricas azuis -->
+          <svg class="split-register-bg-facets" viewBox="0 0 500 560" fill="none" preserveAspectRatio="none" aria-hidden="true">
+            <polygon points="0,0 245,0 60,560 0,560" fill="rgba(255,255,255,0.035)"/>
+            <polygon points="150,0 410,0 165,560 15,560" fill="rgba(0, 102, 255, 0.16)"/>
+            <polygon points="340,0 500,0 500,340 245,560 120,560" fill="rgba(0, 140, 255, 0.12)"/>
+          </svg>
+          <!-- Marca d'água terminal PDV no canto superior direito -->
+          <svg class="split-register-bg-pos" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+            <rect x="44" y="28" width="120" height="82" rx="10" fill="#93C5FD"/>
+            <rect x="54" y="38" width="100" height="62" rx="5" fill="#001A57"/>
+            <path d="M90 110H118L124 134H84L90 110Z" fill="#93C5FD"/>
+            <rect x="26" y="134" width="160" height="58" rx="8" fill="#93C5FD"/>
+            <rect x="40" y="146" width="84" height="32" rx="4" fill="#001A57"/>
+            <rect x="136" y="146" width="36" height="16" rx="3" fill="#001A57"/>
+          </svg>
 
-      <div class="login-modal-footer">
-        Ainda não tem cadastro?
-        <button type="button" class="link-action-btn" id="switchToCadastroBtn">
-          Criar minha conta agora
-        </button>
+          <div class="split-register-content">
+            <div id="cadastroFormContainer">
+              <!-- Alerta Geral do Cadastro -->
+              <div id="cadastroFormAlert" class="form-alert" role="alert" aria-live="polite">
+                <div class="form-alert-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                  </svg>
+                </div>
+                <div class="form-alert-content">
+                  <strong class="form-alert-title"></strong>
+                  <span class="form-alert-message"></span>
+                  <div>
+                    <button type="button" class="link-action-btn form-alert-login-btn" data-open-login style="display: none;">
+                      Acessar minha conta agora →
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <form id="cadastroForm" class="split-register-form" novalidate autocomplete="on">
+                <!-- Nome completo -->
+                <div class="split-field">
+                  <div class="split-input-wrap split-input-wrap--white">
+                    <span class="split-input-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.34 0-10 1.67-10 5v3h20v-3c0-3.33-6.66-5-10-5z"/>
+                      </svg>
+                    </span>
+                    <input
+                      type="text"
+                      id="fullName"
+                      name="fullName"
+                      class="split-input"
+                      placeholder="Nome completo"
+                      aria-label="Nome completo"
+                      autocomplete="name"
+                      maxlength="120"
+                      required
+                      aria-describedby="fullNameError"
+                    >
+                  </div>
+                  <span class="split-field-error split-field-error--dark" id="fullNameError" role="alert"></span>
+                </div>
+
+                <!-- Celular ou e-mail -->
+                <div class="split-field">
+                  <div class="split-input-wrap split-input-wrap--white">
+                    <span class="split-input-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+                      </svg>
+                    </span>
+                    <input
+                      type="text"
+                      id="contact"
+                      name="contact"
+                      class="split-input split-input--with-badge"
+                      placeholder="Celular ou e-mail"
+                      aria-label="Celular ou e-mail"
+                      autocomplete="email"
+                      maxlength="254"
+                      required
+                      aria-describedby="contactError"
+                    >
+                    <span class="contact-type-pill is-hidden" id="contactTypeBadge"></span>
+                  </div>
+                  <span class="split-field-error split-field-error--dark" id="contactError" role="alert"></span>
+                </div>
+
+                <!-- Senha -->
+                <div class="split-field">
+                  <div class="split-input-wrap split-input-wrap--white">
+                    <span class="split-input-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                      </svg>
+                    </span>
+                    <input
+                      type="password"
+                      id="password"
+                      name="password"
+                      class="split-input split-input--with-toggle"
+                      placeholder="Senha"
+                      aria-label="Senha"
+                      autocomplete="new-password"
+                      maxlength="128"
+                      required
+                      aria-describedby="passwordStrengthWrap passwordError"
+                    >
+                    <button
+                      type="button"
+                      class="password-toggle-btn"
+                      data-toggle-password="password"
+                      aria-label="Visualizar senha"
+                      aria-pressed="false"
+                    >
+                      <svg class="icon-eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                      </svg>
+                      <svg class="icon-eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                        <line x1="1" y1="1" x2="23" y2="23"></line>
+                      </svg>
+                    </button>
+                  </div>
+
+                  <div class="split-strength-wrap" id="passwordStrengthWrap" data-strength="none">
+                    <div class="split-strength-bars" aria-hidden="true">
+                      <span class="split-strength-bar"></span>
+                      <span class="split-strength-bar"></span>
+                      <span class="split-strength-bar"></span>
+                    </div>
+                    <div class="split-strength-label">
+                      <span>Mín. 8 dígitos (letras e números)</span>
+                      <span class="split-strength-text" id="passwordStrengthText">Aguardando</span>
+                    </div>
+                  </div>
+                  <span class="split-field-error split-field-error--dark" id="passwordError" role="alert"></span>
+                </div>
+
+                <!-- Termos de Uso e Política de Privacidade -->
+                <div class="split-field">
+                  <div class="split-terms-box">
+                    <label class="split-terms-label" for="acceptTerms">
+                      <input
+                        type="checkbox"
+                        id="acceptTerms"
+                        name="acceptTerms"
+                        class="split-terms-checkbox"
+                        required
+                        aria-describedby="acceptTermsError"
+                      >
+                      <span>
+                        Eu concordo com os
+                        <a href="#modal-termos" class="split-terms-link" data-open-modal="modal-termos">Termos de Uso</a>
+                        e com a
+                        <a href="#modal-privacidade" class="split-terms-link" data-open-modal="modal-privacidade">Política de Privacidade</a>
+                        do Atylus PDV.
+                      </span>
+                    </label>
+                  </div>
+                  <span class="split-field-error split-field-error--dark" id="acceptTermsError" role="alert"></span>
+                </div>
+
+                <button type="submit" class="btn-split-register-submit" id="cadastroSubmitBtn">
+                  <span class="btn-spinner" aria-hidden="true"></span>
+                  <span id="cadastroSubmitBtnText">CADASTRE-SE</span>
+                </button>
+              </form>
+
+              <p class="split-register-legal">
+                Suas informações de contato são protegidas e utilizadas exclusivamente para acesso ao Atylus PDV.
+                <a href="#modal-privacidade" class="split-learn-more" data-open-modal="modal-privacidade">Saiba mais.</a>
+              </p>
+            </div>
+
+            <!-- Tela de Confirmação após cadastro real confirmado -->
+            <div class="cadastro-success-card" id="cadastroSuccessCard" aria-live="polite">
+              <div class="success-check-badge" aria-hidden="true">✓</div>
+              <span class="success-pill">CADASTRO REALIZADO COM SUCESSO</span>
+              <h3 class="success-title">Conta criada no Atylus PDV!</h3>
+              <p class="success-subtitle">
+                Seu usuário foi registrado com segurança. Confira o resumo abaixo:
+              </p>
+
+              <div class="success-summary-box">
+                <div class="success-summary-row">
+                  <span>Nome completo</span>
+                  <strong id="successUserName"></strong>
+                </div>
+                <div class="success-summary-row">
+                  <span>Contato</span>
+                  <strong id="successUserContact"></strong>
+                </div>
+              </div>
+
+              <div class="success-actions-row">
+                <button type="button" class="btn-split-register-submit" id="successFocusLoginBtn">
+                  Acessar minha conta agora
+                </button>
+                <a href="checkout.html" class="btn-success-outline-light">
+                  Adquirir Licença Vitalícia
+                </a>
+                <button type="button" class="btn-success-outline-light" id="registerAnotherBtn">
+                  Cadastrar outro usuário
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -2274,7 +2285,7 @@
   <!-- Scripts -->
   <script src="js/whatsapp.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/cadastro.js?v=3"></script>
+  <script src="js/cadastro.js?v=4"></script>
   <script>
     // Global drawer toggle for module cards
     function toggleModuleDrawer(btn, event) {
