@@ -125,13 +125,14 @@
 }
 
 .atylus-modal-dialog--split {
-  max-width: 960px;
+  max-width: 980px;
   padding: 0;
   border: none;
   border-radius: 22px;
   background: transparent;
   box-shadow: 0 30px 75px rgba(2, 14, 48, 0.45);
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   max-height: 94vh;
   animation: splitModalEnter 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -386,11 +387,15 @@
 }
 
 .split-input-wrap--white {
-  height: 48px;
+  height: 44px;
   background: #ffffff;
   border: 1.5px solid rgba(255, 255, 255, 0.92);
   border-radius: 10px;
   box-shadow: 0 4px 14px rgba(2, 12, 46, 0.18);
+}
+
+.split-input-wrap--white.split-input-wrap--compact {
+  height: 42px;
 }
 
 .split-input-wrap--white:focus-within {
@@ -661,7 +666,7 @@
 .split-register-pane {
   position: relative;
   background: linear-gradient(148deg, #00154a 0%, #022473 48%, #0043bd 100%);
-  padding: 40px 38px 32px;
+  padding: 28px 34px 24px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -693,14 +698,72 @@
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 390px;
+  max-width: 410px;
   margin: 0 auto;
 }
 
 .split-register-form {
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: 10px;
+}
+
+/* Sessão Dados da Empresa & CPF/CNPJ */
+.split-company-section {
+  padding: 11px 12px 12px;
+  border-radius: 12px;
+  background: rgba(2, 16, 58, 0.5);
+  border: 1px solid rgba(147, 197, 253, 0.36);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.split-company-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.split-company-section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #bfdbfe;
+}
+
+.split-company-badge {
+  font-family: var(--font-display);
+  font-size: 0.67rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: rgba(59, 130, 246, 0.28);
+  border: 1px solid rgba(147, 197, 253, 0.36);
+  color: #e0f2fe;
+  white-space: nowrap;
+}
+
+.split-doc-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.split-doc-row .split-input {
+  padding-left: 36px;
+  padding-right: 10px;
+  font-size: 0.87rem;
+}
+
+.split-doc-row .split-input-icon {
+  left: 11px;
 }
 
 /* Medidor compacto de força da senha no painel azul */
@@ -1198,6 +1261,10 @@
 
   .split-login-heading {
     font-size: 1.15rem;
+  }
+
+  .split-doc-row {
+    grid-template-columns: 1fr;
   }
 
   .success-summary-row {

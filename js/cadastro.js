@@ -48,22 +48,29 @@
     return String(value || '').replace(/\D/g, '');
   }
 
-  function formatCpfCnpj(value) {
+  function formatCpf(value) {
+    const digits = onlyDigits(value).slice(0, 11);
+    if (!digits) return '';
+    let formatted = digits.replace(/(\d{3})(\d)/, '$1.$2');
+    formatted = formatted.replace(/(\d{3})(\d)/, '$1.$2');
+    formatted = formatted.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+    return formatted;
+  }
+
+  function formatCnpj(value) {
     const digits = onlyDigits(value).slice(0, 14);
     if (!digits) return '';
-
-    if (digits.length <= 11) {
-      let formatted = digits.replace(/(\d{3})(\d)/, '$1.$2');
-      formatted = formatted.replace(/(\d{3})(\d)/, '$1.$2');
-      formatted = formatted.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
-      return formatted;
-    }
-
     let formatted = digits.replace(/^(\d{2})(\d)/, '$1.$2');
     formatted = formatted.replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3');
     formatted = formatted.replace(/\.(\d{3})(\d)/, '.$1/$2');
     formatted = formatted.replace(/(\d{4})(\d)/, '$1-$2');
     return formatted;
+  }
+
+  function formatCpfCnpj(value) {
+    const digits = onlyDigits(value).slice(0, 14);
+    if (!digits) return '';
+    return digits.length <= 11 ? formatCpf(digits) : formatCnpj(digits);
   }
 
   function formatPhone(value) {
@@ -337,6 +344,52 @@
     return { valid: true, error: '' };
   }
 
+  function validateCompanyName(value) {
+    const cleaned = String(value || '').trim().replace(/\s+/g, ' ');
+    if (!cleaned) {
+      return { valid: false, value: '', error: 'Informe o nome da sua empresa ou comércio.' };
+    }
+    if (cleaned.length < 2) {
+      return { valid: false, value: cleaned, error: 'O nome da empresa deve ter pelo menos 2 caracteres.' };
+    }
+    if (cleaned.length > 120) {
+      return { valid: false, value: cleaned, error: 'O nome da empresa deve ter no máximo 120 caracteres.' };
+    }
+    return { valid: true, value: cleaned, error: '' };
+  }
+
+  function validateCpfField(value, otherDocDigits) {
+    const digits = onlyDigits(value);
+    const hasOther = Boolean(onlyDigits(otherDocDigits));
+    if (!digits) {
+      if (hasOther) return { valid: true, empty: true, digits: '', error: '' };
+      return { valid: false, empty: true, digits: '', error: 'Informe o CPF ou CNPJ.' };
+    }
+    if (digits.length < 11) {
+      return { valid: false, empty: false, digits, error: 'CPF incompleto (11 dígitos).' };
+    }
+    if (!validateCpf(digits)) {
+      return { valid: false, empty: false, digits, error: 'CPF inválido.' };
+    }
+    return { valid: true, empty: false, digits, error: '' };
+  }
+
+  function validateCnpjField(value, otherDocDigits) {
+    const digits = onlyDigits(value);
+    const hasOther = Boolean(onlyDigits(otherDocDigits));
+    if (!digits) {
+      if (hasOther) return { valid: true, empty: true, digits: '', error: '' };
+      return { valid: false, empty: true, digits: '', error: 'Informe o CNPJ ou CPF.' };
+    }
+    if (digits.length < 14) {
+      return { valid: false, empty: false, digits, error: 'CNPJ incompleto (14 dígitos).' };
+    }
+    if (!validateCnpj(digits)) {
+      return { valid: false, empty: false, digits, error: 'CNPJ inválido.' };
+    }
+    return { valid: true, empty: false, digits, error: '' };
+  }
+
   function validateTerms(checked) {
     if (!checked) {
       return { valid: false, error: 'É necessário concordar com os Termos de Uso e a Política de Privacidade.' };
@@ -346,6 +399,8 @@
 
   const Validators = {
     onlyDigits,
+    formatCpf,
+    formatCnpj,
     formatCpfCnpj,
     formatPhone,
     formatContactInput,
@@ -355,6 +410,9 @@
     validateCpf,
     validateCnpj,
     validateCpfOrCnpj,
+    validateCpfField,
+    validateCnpjField,
+    validateCompanyName,
     validateEmail,
     validatePhone,
     validateContact,
@@ -556,6 +614,9 @@
       fullName: document.getElementById('fullName'),
       contact: document.getElementById('contact'),
       password: document.getElementById('password'),
+      companyName: document.getElementById('companyName'),
+      cpf: document.getElementById('cpf'),
+      cnpj: document.getElementById('cnpj'),
       acceptTerms: document.getElementById('acceptTerms')
     };
 
@@ -580,7 +641,7 @@
     const registerAnotherBtn = document.getElementById('registerAnotherBtn');
 
     const touched = {};
-    const duplicateConflicts = { contact: '' };
+    const duplicateConflicts = { contact: '', cpf: '', cnpj: '' };
     let isSubmitting = false;
     let lastRegisteredContact = '';
 
@@ -623,6 +684,21 @@
         case 'password':
           result = validatePassword(el.value);
           break;
+        case 'companyName':
+          result = validateCompanyName(el.value);
+          break;
+        case 'cpf':
+          result = validateCpfField(el.value, fields.cnpj ? fields.cnpj.value : '');
+          if (result.valid && !result.empty && duplicateConflicts.cpf) {
+            result = { valid: false, error: duplicateConflicts.cpf };
+          }
+          break;
+        case 'cnpj':
+          result = validateCnpjField(el.value, fields.cpf ? fields.cpf.value : '');
+          if (result.valid && !result.empty && duplicateConflicts.cnpj) {
+            result = { valid: false, error: duplicateConflicts.cnpj };
+          }
+          break;
         case 'acceptTerms':
           result = validateTerms(el.checked);
           break;
@@ -631,36 +707,44 @@
       }
 
       if (shouldShow) {
-        setFieldState(wrappers[key], errors[key], result.valid, result.error);
-      } else if (result.valid && (el.type === 'checkbox' ? el.checked : el.value)) {
+        const markValid = result.valid && !result.empty;
+        setFieldState(wrappers[key], errors[key], markValid, result.error);
+      } else if (result.valid && !result.empty && (el.type === 'checkbox' ? el.checked : el.value)) {
         setFieldState(wrappers[key], errors[key], true, '');
       }
       return result.valid;
     }
 
-    async function checkBackendDuplicate(rawValue) {
+    async function checkBackendDuplicate(fieldKey, rawValue) {
       const resolved = resolveEndpoint('checkDuplicateEndpoint', '/api/users/check-availability');
       if (!resolved.url) return;
 
-      const check = validateContact(rawValue);
-      if (!check.valid) return;
+      let payload;
+      if (fieldKey === 'contact') {
+        const check = validateContact(rawValue);
+        if (!check.valid) return;
+        payload = { field: check.type, value: check.normalized };
+      } else if (fieldKey === 'cpf' || fieldKey === 'cnpj') {
+        const digits = onlyDigits(rawValue);
+        if (!digits) return;
+        payload = { field: fieldKey, value: digits };
+      } else {
+        return;
+      }
 
       try {
         const cfg = getApiConfig();
-        const payload = {
-          field: check.type,
-          value: check.normalized
-        };
         const { response, data } = await postJsonWithTimeout(resolved.url, payload, cfg.timeoutMs);
         if (response.status === 409 || (data && data.available === false)) {
-          duplicateConflicts.contact = (data && data.message) || (
-            check.type === 'email'
-              ? 'Este e-mail já está cadastrado.'
-              : 'Este celular já está cadastrado.'
-          );
-          validateSingleField('contact', true);
+          const defaultMsgs = {
+            contact: payload.field === 'email' ? 'Este e-mail já está cadastrado.' : 'Este celular já está cadastrado.',
+            cpf: 'Este CPF já está cadastrado.',
+            cnpj: 'Este CNPJ já está cadastrado.'
+          };
+          duplicateConflicts[fieldKey] = (data && data.message) || defaultMsgs[fieldKey];
+          validateSingleField(fieldKey, true);
         } else if (response.ok) {
-          duplicateConflicts.contact = '';
+          duplicateConflicts[fieldKey] = '';
         }
       } catch (_) {
         // Pré-checagem silenciosa: servidor validará novamente no envio.
@@ -674,6 +758,54 @@
       fields.fullName.addEventListener('blur', () => {
         touched.fullName = true;
         validateSingleField('fullName', true);
+      });
+    }
+
+    if (fields.companyName) {
+      fields.companyName.addEventListener('input', () => {
+        if (touched.companyName) validateSingleField('companyName', true);
+      });
+      fields.companyName.addEventListener('blur', () => {
+        touched.companyName = true;
+        validateSingleField('companyName', true);
+      });
+    }
+
+    if (fields.cpf) {
+      fields.cpf.addEventListener('input', (e) => {
+        duplicateConflicts.cpf = '';
+        e.target.value = formatCpf(e.target.value);
+        if (touched.cpf) validateSingleField('cpf', true);
+        if (fields.cnpj && !onlyDigits(fields.cnpj.value) && onlyDigits(e.target.value).length === 11) {
+          validateSingleField('cnpj', true);
+        }
+      });
+      fields.cpf.addEventListener('blur', () => {
+        if (onlyDigits(fields.cpf.value) || (fields.cnpj && touched.cnpj)) {
+          touched.cpf = true;
+          if (validateSingleField('cpf', true) && onlyDigits(fields.cpf.value)) {
+            checkBackendDuplicate('cpf', fields.cpf.value);
+          }
+        }
+      });
+    }
+
+    if (fields.cnpj) {
+      fields.cnpj.addEventListener('input', (e) => {
+        duplicateConflicts.cnpj = '';
+        e.target.value = formatCnpj(e.target.value);
+        if (touched.cnpj) validateSingleField('cnpj', true);
+        if (fields.cpf && !onlyDigits(fields.cpf.value) && onlyDigits(e.target.value).length === 14) {
+          validateSingleField('cpf', true);
+        }
+      });
+      fields.cnpj.addEventListener('blur', () => {
+        if (onlyDigits(fields.cnpj.value) || (fields.cpf && touched.cpf)) {
+          touched.cnpj = true;
+          if (validateSingleField('cnpj', true) && onlyDigits(fields.cnpj.value)) {
+            checkBackendDuplicate('cnpj', fields.cnpj.value);
+          }
+        }
       });
     }
 
@@ -699,7 +831,7 @@
         }
         updateContactBadge(fields.contact.value);
         if (validateSingleField('contact', true)) {
-          checkBackendDuplicate(fields.contact.value);
+          checkBackendDuplicate('contact', fields.contact.value);
         }
       });
     }
@@ -736,6 +868,8 @@
       form.reset();
       Object.keys(touched).forEach((k) => delete touched[k]);
       duplicateConflicts.contact = '';
+      duplicateConflicts.cpf = '';
+      duplicateConflicts.cnpj = '';
       updateContactBadge('');
       updateStrengthMeter('');
       hideBannerAlert(formAlert);
@@ -748,14 +882,24 @@
       lastRegisteredContact = summary.contactDisplay;
       if (formContainer) formContainer.style.display = 'none';
       if (successCard) {
-        const nameEl = document.getElementById('successUserName');
-        const contactEl = document.getElementById('successUserContact');
-        if (nameEl) nameEl.textContent = summary.fullName;
-        if (contactEl) contactEl.textContent = summary.contactDisplay;
+        const setTxt = (id, text) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = text;
+        };
+        setTxt('successUserName', summary.fullName);
+        setTxt('successUserContact', summary.contactDisplay);
+        setTxt('successUserCompany', summary.companyName);
+        const docsList = [];
+        if (summary.cpf) docsList.push(`CPF: ${formatCpf(summary.cpf)}`);
+        if (summary.cnpj) docsList.push(`CNPJ: ${formatCnpj(summary.cnpj)}`);
+        setTxt('successUserDocs', docsList.join(' • '));
         successCard.classList.add('is-visible');
       }
       form.reset();
       Object.keys(touched).forEach((k) => delete touched[k]);
+      duplicateConflicts.contact = '';
+      duplicateConflicts.cpf = '';
+      duplicateConflicts.cnpj = '';
       updateContactBadge('');
       updateStrengthMeter('');
       Object.keys(wrappers).forEach((k) => setFieldState(wrappers[k], errors[k], false, ''));
@@ -780,7 +924,7 @@
 
       hideBannerAlert(formAlert);
 
-      const orderedKeys = ['fullName', 'contact', 'password', 'acceptTerms'];
+      const orderedKeys = ['fullName', 'contact', 'password', 'companyName', 'cpf', 'cnpj', 'acceptTerms'];
       let firstInvalidField = null;
       let invalidCount = 0;
 
@@ -801,7 +945,7 @@
           'error',
           'Revise os campos destacados',
           `Encontramos ${invalidCount === 1 ? '1 campo que precisa' : `${invalidCount} campos que precisam`} de atenção antes de concluir.`,
-          Boolean(duplicateConflicts.contact)
+          Boolean(duplicateConflicts.contact || duplicateConflicts.cpf || duplicateConflicts.cnpj)
         );
         if (firstInvalidField) firstInvalidField.focus();
         return;
@@ -809,6 +953,9 @@
 
       const nameCheck = validateFullName(fields.fullName.value);
       const contactCheck = validateContact(fields.contact.value);
+      const companyCheck = validateCompanyName(fields.companyName.value);
+      const cpfDigits = fields.cpf ? onlyDigits(fields.cpf.value) : '';
+      const cnpjDigits = fields.cnpj ? onlyDigits(fields.cnpj.value) : '';
 
       const resolved = resolveEndpoint('registerEndpoint', '/api/users/register');
       if (!resolved.url) {
@@ -828,6 +975,11 @@
         contactType: contactCheck.type,
         email: contactCheck.type === 'email' ? contactCheck.normalized : '',
         phone: contactCheck.type === 'phone' ? contactCheck.normalized : '',
+        companyName: companyCheck.value,
+        cpf: cpfDigits,
+        cnpj: cnpjDigits,
+        document: cnpjDigits || cpfDigits,
+        documentType: cnpjDigits ? 'CNPJ' : 'CPF',
         password: fields.password.value,
         acceptedTerms: true,
         acceptedTermsAt: new Date().toISOString()
@@ -841,7 +993,10 @@
         if (response.ok && (!data || data.success !== false)) {
           showSuccessConfirmation({
             fullName: payload.fullName,
-            contactDisplay: contactCheck.display
+            contactDisplay: contactCheck.display,
+            companyName: payload.companyName,
+            cpf: payload.cpf,
+            cnpj: payload.cnpj
           });
           return;
         }
@@ -858,10 +1013,21 @@
         }
 
         if (response.status === 409) {
-          const serverMsg = (data && data.message) || 'Este celular ou e-mail já está cadastrado.';
-          duplicateConflicts.contact = serverMsg;
-          validateSingleField('contact', true);
-          if (fields.contact) fields.contact.focus();
+          const code = (data && (data.code || data.field) || '').toString().toLowerCase();
+          const serverMsg = (data && data.message) || 'Já existe um usuário cadastrado com esses dados.';
+          if (code === 'cpf') {
+            duplicateConflicts.cpf = serverMsg;
+            validateSingleField('cpf', true);
+            if (fields.cpf) fields.cpf.focus();
+          } else if (code === 'cnpj') {
+            duplicateConflicts.cnpj = serverMsg;
+            validateSingleField('cnpj', true);
+            if (fields.cnpj) fields.cnpj.focus();
+          } else {
+            duplicateConflicts.contact = serverMsg;
+            validateSingleField('contact', true);
+            if (fields.contact) fields.contact.focus();
+          }
           showBannerAlert(
             formAlert,
             'error',

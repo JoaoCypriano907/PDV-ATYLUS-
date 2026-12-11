@@ -2,6 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const Validators = require('./js/cadastro.js');
 
 const PORT = 3000;
 const MIME_TYPES = {
@@ -18,6 +19,8 @@ const MIME_TYPES = {
 
 // Armazenamento em memória com hash scrypt + salt aleatório (nunca armazena senha em texto puro)
 const usersByContact = new Map();
+const usersByCpf = new Map();
+const usersByCnpj = new Map();
 
 function hashPassword(password) {
   const salt = crypto.randomBytes(16).toString('hex');
@@ -94,6 +97,26 @@ async function handleApiRequest(req, res, cleanUrl) {
   }
 
   if (cleanUrl === '/api/users/check-availability') {
+    const field = String(body.field || '').toLowerCase();
+    if (field === 'cpf') {
+      const digits = Validators.onlyDigits(body.value);
+      if (digits && usersByCpf.has(digits)) {
+        sendJson(res, 409, { available: false, message: 'Este CPF já está cadastrado na plataforma.' });
+      } else {
+        sendJson(res, 200, { available: true });
+      }
+      return true;
+    }
+    if (field === 'cnpj') {
+      const digits = Validators.onlyDigits(body.value);
+      if (digits && usersByCnpj.has(digits)) {
+        sendJson(res, 409, { available: false, message: 'Este CNPJ já está cadastrado na plataforma.' });
+      } else {
+        sendJson(res, 200, { available: true });
+      }
+      return true;
+    }
+
     const info = normalizeContact(body.value);
     const exists = Boolean(info.normalized && usersByContact.has(info.normalized));
     if (exists) {
@@ -110,54 +133,71 @@ async function handleApiRequest(req, res, cleanUrl) {
   }
 
   if (cleanUrl === '/api/users/register') {
-    const fullName = String(body.fullName || '').trim().replace(/\s+/g, ' ');
-    const contactInfo = normalizeContact(body.contact || body.email || body.phone);
-    const password = String(body.password || '');
-    const acceptedTerms = Boolean(body.acceptedTerms);
+    const nameRes = Validators.validateFullName(body.fullName);
+    const contactRes = Validators.validateContact(body.contact || body.email || body.phone);
+    const companyRes = Validators.validateCompanyName(body.companyName);
+    const cpfDigits = Validators.onlyDigits(body.cpf);
+    const cnpjDigits = Validators.onlyDigits(body.cnpj);
+    const cpfRes = Validators.validateCpfField(cpfDigits, cnpjDigits);
+    const cnpjRes = Validators.validateCnpjField(cnpjDigits, cpfDigits);
+    const pwdRes = Validators.validatePassword(body.password);
+    const termsRes = Validators.validateTerms(Boolean(body.acceptedTerms));
 
     const errors = {};
-    if (fullName.length < 5 || fullName.split(' ').length < 2) {
-      errors.fullName = 'Informe seu nome completo (nome e sobrenome).';
-    }
-    if (!contactInfo.normalized) {
-      errors.contact = 'Informe um celular com DDD ou e-mail válido.';
-    } else if (contactInfo.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactInfo.normalized)) {
-      errors.contact = 'Informe um e-mail válido.';
-    } else if (contactInfo.type === 'phone' && (contactInfo.normalized.length < 10 || contactInfo.normalized.length > 11)) {
-      errors.contact = 'Informe um celular válido com DDD.';
-    }
-    if (password.length < 8 || !/[A-Za-zÀ-ÿ]/.test(password) || !/\d/.test(password)) {
-      errors.password = 'A senha deve ter no mínimo 8 caracteres com letras e números.';
-    }
-    if (!acceptedTerms) {
-      errors.acceptTerms = 'É necessário aceitar os Termos de Uso e a Política de Privacidade.';
-    }
+    if (!nameRes.valid) errors.fullName = nameRes.error;
+    if (!contactRes.valid) errors.contact = contactRes.error;
+    if (!companyRes.valid) errors.companyName = companyRes.error;
+    if (!cpfRes.valid) errors.cpf = cpfRes.error;
+    if (!cnpjRes.valid) errors.cnpj = cnpjRes.error;
+    if (!pwdRes.valid) errors.password = pwdRes.error;
+    if (!termsRes.valid) errors.acceptTerms = termsRes.error;
 
     if (Object.keys(errors).length > 0) {
       sendJson(res, 422, { success: false, message: 'Revise os campos informados.', errors });
       return true;
     }
 
-    if (usersByContact.has(contactInfo.normalized)) {
+    if (usersByContact.has(contactRes.normalized)) {
       sendJson(res, 409, {
         success: false,
-        code: contactInfo.type,
-        message: contactInfo.type === 'email'
+        code: contactRes.type,
+        message: contactRes.type === 'email'
           ? 'Este e-mail já possui cadastro no Atylus PDV.'
           : 'Este celular já possui cadastro no Atylus PDV.'
+      });
+      return true;
+    }
+    if (cpfDigits && usersByCpf.has(cpfDigits)) {
+      sendJson(res, 409, {
+        success: false,
+        code: 'cpf',
+        message: 'Este CPF já possui cadastro no Atylus PDV.'
+      });
+      return true;
+    }
+    if (cnpjDigits && usersByCnpj.has(cnpjDigits)) {
+      sendJson(res, 409, {
+        success: false,
+        code: 'cnpj',
+        message: 'Este CNPJ já possui cadastro no Atylus PDV.'
       });
       return true;
     }
 
     const userRecord = {
       id: crypto.randomUUID ? crypto.randomUUID() : crypto.randomBytes(12).toString('hex'),
-      fullName,
-      contact: contactInfo.normalized,
-      contactType: contactInfo.type,
-      passwordHash: hashPassword(password),
+      fullName: nameRes.value,
+      contact: contactRes.normalized,
+      contactType: contactRes.type,
+      companyName: companyRes.value,
+      cpf: cpfDigits,
+      cnpj: cnpjDigits,
+      passwordHash: hashPassword(body.password),
       createdAt: new Date().toISOString()
     };
-    usersByContact.set(contactInfo.normalized, userRecord);
+    usersByContact.set(contactRes.normalized, userRecord);
+    if (cpfDigits) usersByCpf.set(cpfDigits, userRecord);
+    if (cnpjDigits) usersByCnpj.set(cnpjDigits, userRecord);
 
     sendJson(res, 201, {
       success: true,
@@ -166,6 +206,9 @@ async function handleApiRequest(req, res, cleanUrl) {
         fullName: userRecord.fullName,
         contact: userRecord.contact,
         contactType: userRecord.contactType,
+        companyName: userRecord.companyName,
+        cpf: userRecord.cpf,
+        cnpj: userRecord.cnpj,
         createdAt: userRecord.createdAt
       }
     });
@@ -177,7 +220,10 @@ async function handleApiRequest(req, res, cleanUrl) {
     const password = String(body.password || '');
     const idInfo = normalizeContact(rawId);
 
-    let found = usersByContact.get(idInfo.normalized);
+    let found = usersByContact.get(idInfo.normalized)
+      || usersByCpf.get(idInfo.normalized)
+      || usersByCnpj.get(idInfo.normalized);
+
     if (!found && rawId) {
       const lowered = rawId.toLowerCase();
       for (const user of usersByContact.values()) {

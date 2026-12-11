@@ -15,7 +15,7 @@
   <!-- Stylesheets -->
   <link rel="stylesheet" href="css/style.css?v=7">
   <link rel="stylesheet" href="css/responsive.css?v=7">
-  <link rel="stylesheet" href="css/cadastro.css?v=4">
+  <link rel="stylesheet" href="css/cadastro.css?v=5">
 </head>
 <body class="cadastro-page-body">
 
@@ -511,6 +511,90 @@
                     <span class="split-field-error split-field-error--dark" id="passwordError" role="alert"></span>
                   </div>
 
+                  <!-- Sessão: Dados da empresa, CPF e CNPJ -->
+                  <div class="split-company-section" role="group" aria-labelledby="splitCompanyHeading">
+                    <div class="split-company-section-header">
+                      <span class="split-company-section-title" id="splitCompanyHeading">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/>
+                        </svg>
+                        Dados da empresa e documentos
+                      </span>
+                      <span class="split-company-badge">CPF ou CNPJ</span>
+                    </div>
+
+                    <!-- Nome da empresa -->
+                    <div class="split-field">
+                      <div class="split-input-wrap split-input-wrap--white split-input-wrap--compact">
+                        <span class="split-input-icon" aria-hidden="true">
+                          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z"/>
+                          </svg>
+                        </span>
+                        <input
+                          type="text"
+                          id="companyName"
+                          name="companyName"
+                          class="split-input"
+                          placeholder="Nome da empresa / comércio"
+                          aria-label="Nome da empresa ou comércio"
+                          autocomplete="organization"
+                          maxlength="120"
+                          required
+                          aria-describedby="companyNameError"
+                        >
+                      </div>
+                      <span class="split-field-error split-field-error--dark" id="companyNameError" role="alert"></span>
+                    </div>
+
+                    <!-- CPF e CNPJ -->
+                    <div class="split-doc-row">
+                      <div class="split-field">
+                        <div class="split-input-wrap split-input-wrap--white split-input-wrap--compact">
+                          <span class="split-input-icon" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                              <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM9 8c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm5 10H4v-1c0-2 4-3.1 5-3.1s5 1.1 5 3.1v1zm6-3h-5v-2h5v2zm0-4h-5V9h5v2z"/>
+                            </svg>
+                          </span>
+                          <input
+                            type="text"
+                            id="cpf"
+                            name="cpf"
+                            class="split-input"
+                            placeholder="CPF"
+                            aria-label="CPF"
+                            inputmode="numeric"
+                            maxlength="14"
+                            aria-describedby="cpfError"
+                          >
+                        </div>
+                        <span class="split-field-error split-field-error--dark" id="cpfError" role="alert"></span>
+                      </div>
+
+                      <div class="split-field">
+                        <div class="split-input-wrap split-input-wrap--white split-input-wrap--compact">
+                          <span class="split-input-icon" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                              <path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10z"/>
+                            </svg>
+                          </span>
+                          <input
+                            type="text"
+                            id="cnpj"
+                            name="cnpj"
+                            class="split-input"
+                            placeholder="CNPJ"
+                            aria-label="CNPJ"
+                            inputmode="numeric"
+                            maxlength="18"
+                            aria-describedby="cnpjError"
+                          >
+                        </div>
+                        <span class="split-field-error split-field-error--dark" id="cnpjError" role="alert"></span>
+                      </div>
+                    </div>
+                  </div>
+
                   <div class="split-field">
                     <div class="split-terms-box">
                       <label class="split-terms-label" for="acceptTerms">
@@ -563,6 +647,14 @@
                   <div class="success-summary-row">
                     <span>Contato</span>
                     <strong id="successUserContact"></strong>
+                  </div>
+                  <div class="success-summary-row">
+                    <span>Empresa</span>
+                    <strong id="successUserCompany"></strong>
+                  </div>
+                  <div class="success-summary-row">
+                    <span>CPF / CNPJ</span>
+                    <strong id="successUserDocs"></strong>
                   </div>
                 </div>
 
@@ -716,6 +808,6 @@
   <!-- Scripts -->
   <script src="js/whatsapp.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/cadastro.js?v=4"></script>
+  <script src="js/cadastro.js?v=5"></script>
 </body>
 </html>
