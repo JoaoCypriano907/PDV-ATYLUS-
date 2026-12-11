@@ -316,11 +316,61 @@
     return;
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
+  function bootstrapCadastro() {
+    initCadastroModal();
     initRegistrationPage();
     initLoginModal();
     initPasswordToggles();
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootstrapCadastro);
+  } else {
+    bootstrapCadastro();
+  }
+
+  function initCadastroModal() {
+    const cadastroModal = document.getElementById('modal-cadastro');
+    if (!cadastroModal) return;
+
+    const openTriggers = document.querySelectorAll('[data-open-cadastro]');
+    openTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', (e) => {
+        e.preventDefault();
+
+        const drawer = document.querySelector('.mobile-nav-drawer');
+        const overlay = document.querySelector('.mobile-overlay');
+        if (drawer && drawer.classList.contains('active')) {
+          drawer.classList.remove('active');
+          if (overlay) overlay.classList.remove('active');
+        }
+
+        const loginModal = document.getElementById('modal-login');
+        if (loginModal && loginModal.classList.contains('active')) {
+          loginModal.classList.remove('active');
+        }
+
+        cadastroModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+
+        const fullNameInput = document.getElementById('fullName');
+        if (fullNameInput) setTimeout(() => fullNameInput.focus(), 60);
+      });
+    });
+
+    // Preserva o bloqueio de scroll do modal de cadastro ao fechar Termos/Privacidade sobrepostos
+    ['modal-termos', 'modal-privacidade'].forEach((subModalId) => {
+      const subModal = document.getElementById(subModalId);
+      if (!subModal) return;
+      subModal.addEventListener('click', () => {
+        setTimeout(() => {
+          if (cadastroModal.classList.contains('active')) {
+            document.body.style.overflow = 'hidden';
+          }
+        }, 0);
+      });
+    });
+  }
 
   function initPasswordToggles() {
     const toggleButtons = document.querySelectorAll('[data-toggle-password]');
@@ -837,6 +887,10 @@
           drawer.classList.remove('active');
           if (overlay) overlay.classList.remove('active');
         }
+        const cadastroModal = document.getElementById('modal-cadastro');
+        if (cadastroModal && cadastroModal.classList.contains('active')) {
+          cadastroModal.classList.remove('active');
+        }
         hideBannerAlert(loginAlert);
         loginModal.classList.add('active');
         document.body.style.overflow = 'hidden';
@@ -848,9 +902,15 @@
     if (switchToSignupBtn) {
       switchToSignupBtn.addEventListener('click', () => {
         loginModal.classList.remove('active');
-        document.body.style.overflow = '';
+        const cadastroModal = document.getElementById('modal-cadastro');
+        if (cadastroModal) {
+          cadastroModal.classList.add('active');
+          document.body.style.overflow = 'hidden';
+        } else {
+          document.body.style.overflow = '';
+        }
         const fullNameInput = document.getElementById('fullName');
-        if (fullNameInput) fullNameInput.focus();
+        if (fullNameInput) setTimeout(() => fullNameInput.focus(), 50);
       });
     }
 

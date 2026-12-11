@@ -773,6 +773,10 @@
   display: flex;
 }
 
+.modal-backdrop--top {
+  z-index: 1350;
+}
+
 .atylus-modal-dialog {
   background: #ffffff;
   width: 100%;
@@ -788,6 +792,32 @@
 
 .atylus-modal-dialog--compact {
   max-width: 460px;
+}
+
+.atylus-modal-dialog--wide {
+  max-width: 680px;
+  max-height: 90vh;
+}
+
+.hero-register-wrap {
+  margin-top: 14px;
+}
+
+.hero-register-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: var(--radius-full);
+  font-size: 0.94rem;
+  font-weight: 800;
+}
+
+@media (max-width: 768px) {
+  .hero-register-btn {
+    width: 100%;
+  }
 }
 
 .atylus-modal-close {
