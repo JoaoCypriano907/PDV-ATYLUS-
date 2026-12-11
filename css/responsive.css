@@ -195,6 +195,11 @@
     font-size: 0.84rem;
   }
 
+  .btn-register-header {
+    padding: 7px 14px;
+    font-size: 0.82rem;
+  }
+
   .top-promo-bar {
     font-size: 0.8rem;
     padding: 8px 12px;
@@ -675,6 +680,10 @@
   .btn-blue-header {
     padding: 7px 11px;
     font-size: 0.78rem;
+  }
+
+  .btn-register-header {
+    display: none;
   }
 
   .btn-text-desktop {

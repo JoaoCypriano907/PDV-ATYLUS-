@@ -1,0 +1,909 @@
+/**
+ * Atylus PDV — Cadastro de Usuários Stylesheet
+ * Segue integralmente os tokens e identidade visual de css/style.css
+ */
+
+.cadastro-page-body {
+  background-color: var(--bg-subtle);
+  color: var(--text-body);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.cadastro-main {
+  flex: 1;
+  padding: 44px 0 84px;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.08) 0%, transparent 42%),
+    radial-gradient(circle at 88% 85%, rgba(56, 189, 248, 0.09) 0%, transparent 45%),
+    var(--bg-subtle);
+}
+
+.cadastro-section {
+  padding: 84px 0 92px;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.08) 0%, transparent 42%),
+    radial-gradient(circle at 88% 85%, rgba(56, 189, 248, 0.09) 0%, transparent 45%),
+    var(--bg-subtle);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.cadastro-top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.back-to-site-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--blue-primary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.94rem;
+  text-decoration: none;
+  transition: color var(--transition), transform var(--transition);
+}
+
+.back-to-site-link:hover {
+  color: var(--blue-hover);
+  text-decoration: underline;
+  transform: translateX(-2px);
+}
+
+.top-login-shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--text-body);
+}
+
+.link-action-btn {
+  color: var(--blue-primary);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 0;
+  background: none;
+  border: none;
+  transition: color var(--transition);
+}
+
+.link-action-btn:hover {
+  color: var(--blue-hover);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   LAYOUT PRINCIPAL (DUAS COLUNAS NO DESKTOP, EMPILHADO NO MOBILE)
+   ========================================================================== */
+.cadastro-layout-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr);
+  gap: 36px;
+  align-items: start;
+}
+
+/* Coluna Esquerda — Apresentação e Confiança */
+.cadastro-info-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  position: sticky;
+  top: 102px;
+}
+
+.cadastro-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3vw, 2.55rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--text-main);
+}
+
+.cadastro-hero-title span {
+  color: var(--blue-primary);
+}
+
+.cadastro-hero-subtitle {
+  font-size: 1.02rem;
+  color: var(--text-body);
+  line-height: 1.65;
+}
+
+.cadastro-benefits-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cadastro-benefit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.cadastro-benefit-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--blue-subtle);
+  border: 1px solid var(--blue-border);
+  color: var(--blue-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cadastro-benefit-text h3 {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 3px;
+}
+
+.cadastro-benefit-text p {
+  font-size: 0.87rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.cadastro-account-box {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #f8fafc;
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+}
+
+.cadastro-account-box-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.cadastro-account-box p {
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.btn-account-access-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: all var(--transition);
+  width: fit-content;
+}
+
+.btn-account-access-dark:hover {
+  background: var(--blue-primary);
+  border-color: var(--blue-primary);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   CARD DO FORMULÁRIO DE CADASTRO
+   ========================================================================== */
+.cadastro-form-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  padding: 34px 36px;
+  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.06);
+}
+
+.cadastro-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 22px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.cadastro-card-title {
+  font-family: var(--font-display);
+  font-size: 1.48rem;
+  font-weight: 900;
+  color: var(--text-main);
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.cadastro-card-desc {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.cadastro-security-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #15803d;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Alertas de formulário */
+.form-alert {
+  display: none;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  margin-bottom: 22px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  border: 1px solid transparent;
+}
+
+.form-alert.is-visible {
+  display: flex;
+}
+
+.form-alert-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.form-alert-content strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  margin-bottom: 2px;
+}
+
+.form-alert--error {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.form-alert--warning {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.form-alert--success {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #166534;
+}
+
+.form-alert--info {
+  background: var(--blue-subtle);
+  border-color: var(--blue-border);
+  color: #1e40af;
+}
+
+/* Campos e Grid */
+.cadastro-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 16px;
+}
+
+.cadastro-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.cadastro-field--full {
+  grid-column: 1 / -1;
+}
+
+.cadastro-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.cadastro-label {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.required-mark {
+  color: var(--promo-red);
+  margin-left: 2px;
+}
+
+.doc-type-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: var(--radius-full);
+  background: var(--blue-subtle);
+  color: var(--blue-primary);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.doc-type-badge.is-hidden {
+  display: none;
+}
+
+.input-control-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cadastro-input {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  color: var(--text-main);
+  background: #ffffff;
+  transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+  outline: none;
+}
+
+.cadastro-input--with-toggle {
+  padding-right: 48px;
+}
+
+.cadastro-input::placeholder {
+  color: #94a3b8;
+}
+
+.cadastro-input:hover {
+  border-color: #94a3b8;
+}
+
+.cadastro-input:focus {
+  border-color: var(--blue-primary);
+  box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.14);
+}
+
+.cadastro-field.is-invalid .cadastro-input {
+  border-color: #dc2626;
+  background-color: #fffafa;
+}
+
+.cadastro-field.is-invalid .cadastro-input:focus {
+  box-shadow: 0 0 0 3.5px rgba(220, 38, 38, 0.14);
+}
+
+.cadastro-field.is-valid .cadastro-input {
+  border-color: #16a34a;
+}
+
+.cadastro-field.is-valid .cadastro-input:focus {
+  box-shadow: 0 0 0 3.5px rgba(22, 163, 74, 0.14);
+}
+
+/* Botão Mostrar / Ocultar Senha */
+.password-toggle-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  background: transparent;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.password-toggle-btn:hover {
+  background: #f1f5f9;
+  color: var(--text-main);
+}
+
+.password-toggle-btn:focus-visible {
+  outline: 2px solid var(--blue-primary);
+  outline-offset: 1px;
+}
+
+.field-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+.field-error-msg {
+  display: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #dc2626;
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+.cadastro-field.is-invalid .field-error-msg {
+  display: block;
+}
+
+.field-success-msg {
+  display: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #16a34a;
+  margin-top: 6px;
+}
+
+.cadastro-field.is-valid .field-success-msg {
+  display: block;
+}
+
+/* Medidor de força da senha */
+.password-strength-wrap {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.password-strength-bars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.strength-bar {
+  height: 5px;
+  border-radius: 9999px;
+  background: #e2e8f0;
+  transition: background-color 0.25s ease;
+}
+
+.password-strength-wrap[data-strength="weak"] .strength-bar:nth-child(1) {
+  background: #dc2626;
+}
+
+.password-strength-wrap[data-strength="medium"] .strength-bar:nth-child(1),
+.password-strength-wrap[data-strength="medium"] .strength-bar:nth-child(2) {
+  background: #f59e0b;
+}
+
+.password-strength-wrap[data-strength="strong"] .strength-bar {
+  background: #16a34a;
+}
+
+.password-strength-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.password-strength-text {
+  font-weight: 700;
+}
+
+.password-strength-wrap[data-strength="weak"] .password-strength-text {
+  color: #dc2626;
+}
+
+.password-strength-wrap[data-strength="medium"] .password-strength-text {
+  color: #d97706;
+}
+
+.password-strength-wrap[data-strength="strong"] .password-strength-text {
+  color: #16a34a;
+}
+
+/* Checkbox Termos de Uso e Política de Privacidade */
+.terms-consent-box {
+  margin-top: 6px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--bg-subtle);
+  border: 1.5px solid var(--border-light);
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.cadastro-field.is-invalid .terms-consent-box {
+  border-color: #dc2626;
+  background: #fffafa;
+}
+
+.terms-checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--text-body);
+  line-height: 1.5;
+}
+
+.terms-checkbox-input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--blue-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.terms-inline-link {
+  color: var(--blue-primary);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.terms-inline-link:hover {
+  color: var(--blue-hover);
+}
+
+/* Botão Principal de Cadastro */
+.cadastro-submit-wrap {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.btn-cadastro-submit {
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 24px;
+  border-radius: 14px;
+  background: var(--btn-cta-bg);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.04rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: var(--btn-cta-shadow);
+  transition: all var(--transition);
+  cursor: pointer;
+}
+
+.btn-cadastro-submit:hover:not(:disabled) {
+  background: var(--btn-cta-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.45);
+}
+
+.btn-cadastro-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-cadastro-submit:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: cadastroSpin 0.8s linear infinite;
+  display: none;
+}
+
+.btn-cadastro-submit.is-loading .btn-spinner {
+  display: inline-block;
+}
+
+@keyframes cadastroSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cadastro-form-footer {
+  text-align: center;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-light);
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   CARTÃO DE CONFIRMAÇÃO DE CADASTRO (EXIBIDO APENAS APÓS CONFIRMAÇÃO REAL DA API)
+   ========================================================================== */
+.cadastro-success-card {
+  display: none;
+  text-align: center;
+  padding: 18px 8px 10px;
+}
+
+.cadastro-success-card.is-visible {
+  display: block;
+}
+
+.success-check-badge {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #16a34a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+  font-size: 2.1rem;
+  font-weight: 900;
+  box-shadow: 0 6px 20px rgba(22, 163, 74, 0.16);
+}
+
+.success-pill {
+  display: inline-block;
+  background: #dcfce7;
+  color: #15803d;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 5px 14px;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.success-title {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+
+.success-subtitle {
+  font-size: 0.96rem;
+  color: var(--text-body);
+  margin-bottom: 22px;
+}
+
+.success-summary-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 18px 20px;
+  text-align: left;
+  margin-bottom: 24px;
+  display: grid;
+  gap: 10px;
+}
+
+.success-summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.9rem;
+  border-bottom: 1px dashed #cbd5e1;
+  padding-bottom: 8px;
+}
+
+.success-summary-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.success-summary-row span {
+  color: var(--text-muted);
+}
+
+.success-summary-row strong {
+  color: var(--text-main);
+  text-align: right;
+  word-break: break-word;
+}
+
+.success-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   MODAIS (LOGIN, TERMOS DE USO, POLÍTICA DE PRIVACIDADE)
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 1300;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop.active {
+  display: flex;
+}
+
+.atylus-modal-dialog {
+  background: #ffffff;
+  width: 100%;
+  max-width: 560px;
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: var(--radius-lg);
+  padding: 30px 32px;
+  position: relative;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.24);
+  border: 1px solid var(--border-light);
+}
+
+.atylus-modal-dialog--compact {
+  max-width: 460px;
+}
+
+.atylus-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: var(--text-muted);
+  background: transparent;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.atylus-modal-close:hover {
+  background: #f1f5f9;
+  color: var(--text-main);
+}
+
+.atylus-modal-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: var(--text-main);
+  margin-bottom: 8px;
+  padding-right: 36px;
+}
+
+.atylus-modal-subtitle {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.atylus-modal-body {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--text-body);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.login-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-modal-footer {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-light);
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE
+   ========================================================================== */
+@media (max-width: 980px) {
+  .cadastro-layout-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .cadastro-info-panel {
+    position: static;
+    order: 2;
+  }
+
+  .cadastro-form-card {
+    order: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .cadastro-main {
+    padding: 24px 0 64px;
+  }
+
+  .cadastro-section {
+    padding: 56px 0 64px;
+  }
+
+  .cadastro-form-card {
+    padding: 24px 18px;
+    border-radius: 18px;
+  }
+
+  .cadastro-card-header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cadastro-form-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .atylus-modal-dialog {
+    padding: 24px 20px;
+  }
+
+  .success-summary-row {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .success-summary-row strong {
+    text-align: left;
+  }
+}

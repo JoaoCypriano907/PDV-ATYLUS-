@@ -352,6 +352,30 @@ ul, ol {
   box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
 }
 
+/* Header Secondary Outline Button (Criar conta) */
+.btn-register-header {
+  background: #ffffff;
+  color: var(--blue-primary) !important;
+  border: 1.5px solid var(--blue-border);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.86rem;
+  padding: 9px 18px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all var(--transition);
+}
+
+.btn-register-header:hover {
+  background: var(--blue-subtle);
+  border-color: var(--blue-primary);
+  transform: translateY(-1px);
+}
+
 /* Header Free 3-Day Trial Button */
 .btn-trial-header {
   background: #f0fdf4;

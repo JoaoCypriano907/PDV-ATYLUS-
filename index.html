@@ -28,8 +28,9 @@
   <link rel="apple-touch-icon" href="assets/images/atylus-pdv-logo.jpg">
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/style.css?v=7">
-  <link rel="stylesheet" href="css/responsive.css?v=7">
+  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/responsive.css?v=8">
+  <link rel="stylesheet" href="css/cadastro.css?v=2">
 </head>
 <body>
 
@@ -74,11 +75,17 @@
         <a href="#modulos" class="nav-link">Módulos</a>
         <a href="#depoimentos" class="nav-link">Depoimentos</a>
         <a href="#oferta" class="nav-link">Preço</a>
+        <a href="#cadastro" class="nav-link">Cadastro</a>
         <a href="#faq" class="nav-link">FAQ</a>
       </nav>
 
       <!-- Right Header Actions -->
       <div class="nav-actions">
+        <!-- Registration Button -->
+        <a href="#cadastro" class="btn-register-header">
+          Criar conta
+        </a>
+
         <!-- Purchase Button -->
         <a href="checkout.html" 
            class="btn-blue-header">
@@ -136,6 +143,7 @@
       <a href="#modulos">Módulos</a>
       <a href="#depoimentos">Depoimentos</a>
       <a href="#oferta">Preço</a>
+      <a href="#cadastro" style="color: var(--blue-primary);">Cadastro de Usuário</a>
       <a href="#faq">FAQ</a>
     </nav>
     <div class="mobile-drawer-cta">
@@ -152,6 +160,9 @@
       <a href="checkout.html" 
          class="btn-blue-buy">
         Comprar por R$ 30,00
+      </a>
+      <a href="#cadastro" class="btn-blue-outline">
+        Criar conta de usuário
       </a>
       <a href="https://wa.me/5521973158363?text=Ol%C3%A1%21%20Gostaria%20de%20falar%20com%20o%20atendimento%20do%20Atylus%20PDV." 
          class="btn-blue-outline" 
@@ -215,6 +226,13 @@
               <span>⚡ Experimente no seu balcão:</span>
               <a href="#oferta">Instalação grátis por 3 dias, sem cartão →</a>
             </div>
+          </div>
+
+          <div style="margin-top: 14px; font-size: 0.92rem; color: var(--text-body);">
+            Quer criar seu cadastro na plataforma?
+            <a href="#cadastro" style="color: var(--blue-primary); font-weight: 700; text-decoration: underline; margin-left: 4px;">
+              Cadastre-se gratuitamente →
+            </a>
           </div>
         </div>
 
@@ -1604,6 +1622,405 @@
   </section>
 
   <!-- ==========================================================================
+       7.5 CADASTRO DE USUÁRIOS
+       ========================================================================== -->
+  <section class="cadastro-section" id="cadastro" aria-labelledby="cadastroSectionHeading">
+    <div class="container">
+      <div class="section-centered-header" style="margin-bottom: 42px;">
+        <span class="pill-badge">CADASTRO DE USUÁRIO</span>
+        <h2 class="title-large" id="cadastroSectionHeading">Crie sua conta no Atylus PDV</h2>
+        <p class="subtitle-lead" style="max-width: 640px; margin: 12px auto 0; color: var(--text-body);">
+          Cadastre seus dados e da sua empresa em poucos instantes ou acesse sua conta existente.
+        </p>
+      </div>
+
+      <div class="cadastro-layout-grid">
+        <!-- Coluna Esquerda: Informações e Acesso -->
+        <aside class="cadastro-info-panel" aria-label="Informações sobre o cadastro">
+          <div class="cadastro-benefits-card">
+            <div class="cadastro-benefit-item">
+              <div class="cadastro-benefit-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <div class="cadastro-benefit-text">
+                <h3>Proteção e criptografia</h3>
+                <p>Validação completa dos campos e armazenamento seguro de senhas com hash criptográfico no servidor.</p>
+              </div>
+            </div>
+
+            <div class="cadastro-benefit-item">
+              <div class="cadastro-benefit-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+              </div>
+              <div class="cadastro-benefit-text">
+                <h3>CPF ou CNPJ</h3>
+                <p>Cadastro preparado para pessoa física ou empresa, com validação automática de documento e prevenção de duplicidade.</p>
+              </div>
+            </div>
+
+            <div class="cadastro-benefit-item">
+              <div class="cadastro-benefit-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+              </div>
+              <div class="cadastro-benefit-text">
+                <h3>Atendimento humanizado</h3>
+                <p>Qualquer dúvida no cadastro ou na licença, fale direto pelo WhatsApp <strong>(21) 97315-8363</strong>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="cadastro-account-box">
+            <div class="cadastro-account-box-title">Já possui cadastro na plataforma?</div>
+            <p>Se você já criou sua conta com seu CPF/CNPJ ou e-mail, acesse diretamente por aqui.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+              <button type="button" class="btn-account-access-dark" data-open-login>
+                Acessar minha conta →
+              </button>
+              <a href="cadastro.html" style="color: #93c5fd; font-size: 0.85rem; font-weight: 700; text-decoration: underline;">
+                Abrir em página dedicada
+              </a>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Coluna Direita: Formulário de Cadastro -->
+        <div class="cadastro-form-card">
+          <div id="cadastroFormContainer">
+            <div class="cadastro-card-header">
+              <div>
+                <h3 class="cadastro-card-title">Formulário de Cadastro</h3>
+                <p class="cadastro-card-desc">Preencha todos os campos obrigatórios para criar seu acesso.</p>
+              </div>
+              <span class="cadastro-security-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                Dados protegidos
+              </span>
+            </div>
+
+            <!-- Alerta Geral do Formulário -->
+            <div id="cadastroFormAlert" class="form-alert" role="alert" aria-live="polite">
+              <div class="form-alert-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+              </div>
+              <div class="form-alert-content">
+                <strong class="form-alert-title"></strong>
+                <span class="form-alert-message"></span>
+                <div style="margin-top: 8px;">
+                  <button type="button" class="link-action-btn form-alert-login-btn" data-open-login style="display: none;">
+                    Acessar minha conta agora →
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <form id="cadastroForm" novalidate autocomplete="on">
+              <div class="cadastro-form-grid">
+
+                <!-- Nome completo -->
+                <div class="cadastro-field cadastro-field--full">
+                  <div class="cadastro-label-row">
+                    <label class="cadastro-label" for="fullName">
+                      Nome completo <span class="required-mark" aria-hidden="true">*</span>
+                    </label>
+                  </div>
+                  <div class="input-control-wrap">
+                    <input
+                      type="text"
+                      id="fullName"
+                      name="fullName"
+                      class="cadastro-input"
+                      placeholder="Ex.: Maria Aparecida Silva"
+                      autocomplete="name"
+                      maxlength="120"
+                      required
+                      aria-describedby="fullNameError"
+                    >
+                  </div>
+                  <span class="field-error-msg" id="fullNameError" role="alert"></span>
+                </div>
+
+                <!-- CPF ou CNPJ -->
+                <div class="cadastro-field">
+                  <div class="cadastro-label-row">
+                    <label class="cadastro-label" for="document">
+                      CPF ou CNPJ <span class="required-mark" aria-hidden="true">*</span>
+                    </label>
+                    <span class="doc-type-badge is-hidden" id="docTypeBadge">CPF</span>
+                  </div>
+                  <div class="input-control-wrap">
+                    <input
+                      type="text"
+                      id="document"
+                      name="document"
+                      class="cadastro-input"
+                      placeholder="000.000.000-00 ou 00.000.000/0000-00"
+                      inputmode="numeric"
+                      maxlength="18"
+                      required
+                      aria-describedby="documentHint documentError"
+                    >
+                  </div>
+                  <span class="field-hint" id="documentHint">Aceita CPF (11 dígitos) ou CNPJ (14 dígitos).</span>
+                  <span class="field-error-msg" id="documentError" role="alert"></span>
+                </div>
+
+                <!-- Telefone / WhatsApp -->
+                <div class="cadastro-field">
+                  <div class="cadastro-label-row">
+                    <label class="cadastro-label" for="phone">
+                      Telefone / WhatsApp <span class="required-mark" aria-hidden="true">*</span>
+                    </label>
+                  </div>
+                  <div class="input-control-wrap">
+                    <input
+                      type="tel"
+                      id="phone"
+                      name="phone"
+                      class="cadastro-input"
+                      placeholder="(21) 99999-9999"
+                      inputmode="tel"
+                      autocomplete="tel-national"
+                      maxlength="15"
+                      required
+                      aria-describedby="phoneHint phoneError"
+                    >
+                  </div>
+                  <span class="field-hint" id="phoneHint">Número com DDD para contato e suporte.</span>
+                  <span class="field-error-msg" id="phoneError" role="alert"></span>
+                </div>
+
+                <!-- E-mail -->
+                <div class="cadastro-field cadastro-field--full">
+                  <div class="cadastro-label-row">
+                    <label class="cadastro-label" for="email">
+                      E-mail <span class="required-mark" aria-hidden="true">*</span>
+                    </label>
+                  </div>
+                  <div class="input-control-wrap">
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      class="cadastro-input"
+                      placeholder="contato@sualoja.com.br"
+                      autocomplete="email"
+                      maxlength="254"
+                      required
+                      aria-describedby="emailError"
+                    >
+                  </div>
+                  <span class="field-error-msg" id="emailError" role="alert"></span>
+                </div>
+
+                <!-- Nome da empresa -->
+                <div class="cadastro-field cadastro-field--full">
+                  <div class="cadastro-label-row">
+                    <label class="cadastro-label" for="companyName">
+                      Nome da empresa <span class="required-mark" aria-hidden="true">*</span>
+                    </label>
+                  </div>
+                  <div class="input-control-wrap">
+                    <input
+                      type="text"
+                      id="companyName"
+                      name="companyName"
+                      class="cadastro-input"
+                      placeholder="Ex.: Mercadinho Bom Preço Ltda"
+                      autocomplete="organization"
+                      maxlength="120"
+                      required
+                      aria-describedby="companyNameError"
+                    >
+                  </div>
+                  <span class="field-error-msg" id="companyNameError" role="alert"></span>
+                </div>
+
+                <!-- Senha -->
+                <div class="cadastro-field">
+                  <div class="cadastro-label-row">
+                    <label class="cadastro-label" for="password">
+                      Senha <span class="required-mark" aria-hidden="true">*</span>
+                    </label>
+                  </div>
+                  <div class="input-control-wrap">
+                    <input
+                      type="password"
+                      id="password"
+                      name="password"
+                      class="cadastro-input cadastro-input--with-toggle"
+                      placeholder="Mínimo 8 caracteres"
+                      autocomplete="new-password"
+                      maxlength="128"
+                      required
+                      aria-describedby="passwordStrengthWrap passwordError"
+                    >
+                    <button
+                      type="button"
+                      class="password-toggle-btn"
+                      data-toggle-password="password"
+                      aria-label="Visualizar senha"
+                      aria-pressed="false"
+                    >
+                      <svg class="icon-eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                      </svg>
+                      <svg class="icon-eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                        <line x1="1" y1="1" x2="23" y2="23"></line>
+                      </svg>
+                    </button>
+                  </div>
+
+                  <div class="password-strength-wrap" id="passwordStrengthWrap" data-strength="none">
+                    <div class="password-strength-bars" aria-hidden="true">
+                      <span class="strength-bar"></span>
+                      <span class="strength-bar"></span>
+                      <span class="strength-bar"></span>
+                    </div>
+                    <div class="password-strength-label">
+                      <span>Use letras e números (mín. 8 dígitos)</span>
+                      <span class="password-strength-text" id="passwordStrengthText">Aguardando</span>
+                    </div>
+                  </div>
+                  <span class="field-error-msg" id="passwordError" role="alert"></span>
+                </div>
+
+                <!-- Confirmar senha -->
+                <div class="cadastro-field">
+                  <div class="cadastro-label-row">
+                    <label class="cadastro-label" for="confirmPassword">
+                      Confirmar senha <span class="required-mark" aria-hidden="true">*</span>
+                    </label>
+                  </div>
+                  <div class="input-control-wrap">
+                    <input
+                      type="password"
+                      id="confirmPassword"
+                      name="confirmPassword"
+                      class="cadastro-input cadastro-input--with-toggle"
+                      placeholder="Repita a senha"
+                      autocomplete="new-password"
+                      maxlength="128"
+                      required
+                      aria-describedby="confirmPasswordError"
+                    >
+                    <button
+                      type="button"
+                      class="password-toggle-btn"
+                      data-toggle-password="confirmPassword"
+                      aria-label="Visualizar confirmação de senha"
+                      aria-pressed="false"
+                    >
+                      <svg class="icon-eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                      </svg>
+                      <svg class="icon-eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                        <line x1="1" y1="1" x2="23" y2="23"></line>
+                      </svg>
+                    </button>
+                  </div>
+                  <span class="field-success-msg" id="confirmPasswordSuccess">✓ As senhas conferem</span>
+                  <span class="field-error-msg" id="confirmPasswordError" role="alert"></span>
+                </div>
+
+                <!-- Termos de Uso e Política de Privacidade -->
+                <div class="cadastro-field cadastro-field--full">
+                  <div class="terms-consent-box">
+                    <label class="terms-checkbox-label" for="acceptTerms">
+                      <input
+                        type="checkbox"
+                        id="acceptTerms"
+                        name="acceptTerms"
+                        class="terms-checkbox-input"
+                        required
+                        aria-describedby="acceptTermsError"
+                      >
+                      <span>
+                        Li e aceito os
+                        <a href="#modal-termos" class="terms-inline-link" data-open-modal="modal-termos">Termos de Uso</a>
+                        e a
+                        <a href="#modal-privacidade" class="terms-inline-link" data-open-modal="modal-privacidade">Política de Privacidade</a>
+                        do Atylus PDV. <span class="required-mark" aria-hidden="true">*</span>
+                      </span>
+                    </label>
+                  </div>
+                  <span class="field-error-msg" id="acceptTermsError" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="cadastro-submit-wrap">
+                <button type="submit" class="btn-cadastro-submit" id="cadastroSubmitBtn">
+                  <span class="btn-spinner" aria-hidden="true"></span>
+                  <span id="cadastroSubmitBtnText">Cadastrar usuário</span>
+                </button>
+
+                <div class="cadastro-form-footer">
+                  Já possui cadastro?
+                  <button type="button" class="link-action-btn" data-open-login>
+                    Acessar minha conta
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Tela de Confirmação (exibida exclusivamente após retorno de sucesso real do backend) -->
+          <div class="cadastro-success-card" id="cadastroSuccessCard" aria-live="polite">
+            <div class="success-check-badge" aria-hidden="true">✓</div>
+            <span class="success-pill">CADASTRO REALIZADO COM SUCESSO</span>
+            <h3 class="success-title">Conta criada no Atylus PDV!</h3>
+            <p class="success-subtitle">
+              Seu usuário foi registrado com segurança. Confira o resumo dos dados cadastrados abaixo:
+            </p>
+
+            <div class="success-summary-box">
+              <div class="success-summary-row">
+                <span>Nome completo</span>
+                <strong id="successUserName"></strong>
+              </div>
+              <div class="success-summary-row">
+                <span>CPF / CNPJ</span>
+                <strong id="successUserDoc"></strong>
+              </div>
+              <div class="success-summary-row">
+                <span>E-mail</span>
+                <strong id="successUserEmail"></strong>
+              </div>
+              <div class="success-summary-row">
+                <span>Empresa</span>
+                <strong id="successUserCompany"></strong>
+              </div>
+            </div>
+
+            <div class="success-actions-row">
+              <button type="button" class="btn-blue-buy" data-open-login>
+                Acessar minha conta
+              </button>
+              <a href="checkout.html" class="btn-blue-outline">
+                Adquirir Licença Vitalícia
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
        8. FAQ (PERGUNTAS FREQUENTES)
        ========================================================================== -->
   <section class="faq-section" id="faq">
@@ -1741,6 +2158,7 @@
         <div class="footer-col-sistema">
           <h4 class="footer-col-title">Sistema</h4>
           <ul class="footer-links-list">
+            <li><a href="cadastro.html">Cadastro de Usuário</a></li>
             <li><a href="#inicio">Frente de Caixa (PDV)</a></li>
             <li><a href="#inicio">Controle de Estoque</a></li>
             <li><a href="#inicio">Fechamento Cego</a></li>
@@ -1794,29 +2212,133 @@
   </a>
 
   <!-- ==========================================================================
-       MODAIS (TERMOS & PRIVACIDADE)
+       MODAL: ACESSAR MINHA CONTA (PARA QUEM JÁ POSSUI CADASTRO)
        ========================================================================== -->
-  <div class="mobile-overlay" id="modal-termos" role="dialog" aria-modal="true" style="display: none;">
-    <div style="background: #ffffff; max-width: 600px; margin: 60px auto; padding: 30px; border-radius: 16px; position: relative; max-height: 80vh; overflow-y: auto;">
-      <button class="mobile-drawer-close" style="position: absolute; top: 20px; right: 20px;" onclick="document.getElementById('modal-termos').style.display='none'">✕</button>
-      <h3 style="color: #0f172a; font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 16px;">Termos de Uso — Atylus PDV</h3>
-      <p style="font-size: 0.95rem; line-height: 1.6; color: #475569; margin-bottom: 12px;">A licença do Atylus PDV é vitalícia e não possui custos recorrentes para a versão adquirida. O software funciona 100% offline no computador do próprio cliente.</p>
-      <p style="font-size: 0.95rem; line-height: 1.6; color: #475569;">O suporte técnico e o atendimento oficial são realizados pelo WhatsApp <strong>(21) 97315-8363</strong>.</p>
+  <div class="modal-backdrop" id="modal-login" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="atylus-modal-dialog atylus-modal-dialog--compact">
+      <button type="button" class="atylus-modal-close" data-modal-close aria-label="Fechar janela de acesso">✕</button>
+      <span style="display: inline-block; background: var(--blue-subtle); color: var(--blue-hover); font-family: var(--font-display); font-size: 0.72rem; font-weight: 800; padding: 4px 12px; border-radius: 9999px; margin-bottom: 10px;">
+        ÁREA DO USUÁRIO
+      </span>
+      <h3 class="atylus-modal-title" id="loginModalTitle">Acessar minha conta</h3>
+      <p class="atylus-modal-subtitle">
+        Entre com seu e-mail ou CPF/CNPJ e sua senha cadastrada no Atylus PDV.
+      </p>
+
+      <div id="loginModalAlert" class="form-alert" role="alert" aria-live="polite">
+        <div class="form-alert-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+        </div>
+        <div class="form-alert-content">
+          <strong class="form-alert-title"></strong>
+          <span class="form-alert-message"></span>
+        </div>
+      </div>
+
+      <form id="loginModalForm" class="login-modal-form" novalidate>
+        <div class="cadastro-field">
+          <div class="cadastro-label-row">
+            <label class="cadastro-label" for="loginIdentifier">E-mail ou CPF/CNPJ</label>
+          </div>
+          <div class="input-control-wrap">
+            <input
+              type="text"
+              id="loginIdentifier"
+              name="loginIdentifier"
+              class="cadastro-input"
+              placeholder="seu@email.com ou CPF/CNPJ"
+              autocomplete="username"
+              required
+              aria-describedby="loginIdentifierError"
+            >
+          </div>
+          <span class="field-error-msg" id="loginIdentifierError" role="alert"></span>
+        </div>
+
+        <div class="cadastro-field">
+          <div class="cadastro-label-row">
+            <label class="cadastro-label" for="loginPassword">Senha</label>
+          </div>
+          <div class="input-control-wrap">
+            <input
+              type="password"
+              id="loginPassword"
+              name="loginPassword"
+              class="cadastro-input cadastro-input--with-toggle"
+              placeholder="Digite sua senha"
+              autocomplete="current-password"
+              required
+              aria-describedby="loginPasswordError"
+            >
+            <button
+              type="button"
+              class="password-toggle-btn"
+              data-toggle-password="loginPassword"
+              aria-label="Visualizar senha de acesso"
+              aria-pressed="false"
+            >
+              <svg class="icon-eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <svg class="icon-eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+            </button>
+          </div>
+          <span class="field-error-msg" id="loginPasswordError" role="alert"></span>
+        </div>
+
+        <button type="submit" class="btn-cadastro-submit" id="loginSubmitBtn">
+          Entrar na conta
+        </button>
+      </form>
+
+      <div class="login-modal-footer">
+        Ainda não tem cadastro?
+        <button type="button" class="link-action-btn" id="switchToCadastroBtn">
+          Criar minha conta agora
+        </button>
+      </div>
     </div>
   </div>
 
-  <div class="mobile-overlay" id="modal-privacidade" role="dialog" aria-modal="true" style="display: none;">
-    <div style="background: #ffffff; max-width: 600px; margin: 60px auto; padding: 30px; border-radius: 16px; position: relative; max-height: 80vh; overflow-y: auto;">
-      <button class="mobile-drawer-close" style="position: absolute; top: 20px; right: 20px;" onclick="document.getElementById('modal-privacidade').style.display='none'">✕</button>
-      <h3 style="color: #0f172a; font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 16px;">Política de Privacidade — Atylus PDV</h3>
-      <p style="font-size: 0.95rem; line-height: 1.6; color: #475569; margin-bottom: 12px;">Todos os dados do seu comércio (vendas, caixa, clientes e produtos) ficam salvos localmente no seu computador e não são enviados para nenhum servidor externo.</p>
-      <p style="font-size: 0.95rem; line-height: 1.6; color: #475569;">Garantimos a total privacidade e confidencialidade das suas operações.</p>
+  <!-- ==========================================================================
+       MODAIS (TERMOS & PRIVACIDADE)
+       ========================================================================== -->
+  <div class="modal-backdrop" id="modal-termos" role="dialog" aria-modal="true" aria-labelledby="termosModalTitle">
+    <div class="atylus-modal-dialog">
+      <button type="button" class="atylus-modal-close" data-modal-close aria-label="Fechar Termos de Uso">✕</button>
+      <h3 class="atylus-modal-title" id="termosModalTitle">Termos de Uso — Atylus PDV</h3>
+      <div class="atylus-modal-body">
+        <p>Ao realizar seu cadastro no site do <strong>Atylus PDV</strong>, você declara que as informações fornecidas são verdadeiras e de sua titularidade ou autorização.</p>
+        <p>A licença do Atylus PDV é vitalícia e não possui custos recorrentes para a versão adquirida. O software funciona 100% offline no computador do próprio cliente.</p>
+        <p>O suporte técnico e o atendimento oficial são realizados pelo WhatsApp <strong>(21) 97315-8363</strong>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-privacidade" role="dialog" aria-modal="true" aria-labelledby="privacidadeModalTitle">
+    <div class="atylus-modal-dialog">
+      <button type="button" class="atylus-modal-close" data-modal-close aria-label="Fechar Política de Privacidade">✕</button>
+      <h3 class="atylus-modal-title" id="privacidadeModalTitle">Política de Privacidade — Atylus PDV</h3>
+      <div class="atylus-modal-body">
+        <p>Os dados informados neste formulário são utilizados exclusivamente para identificação do usuário, prevenção de cadastros duplicados, suporte comercial e gestão de licenças do <strong>Atylus PDV</strong>.</p>
+        <p>Senhas cadastradas na plataforma são destinadas exclusivamente ao armazenamento seguro no servidor por meio de hash criptográfico (nunca em texto puro).</p>
+        <p>No software instalado localmente, todos os dados do seu comércio (vendas, caixa, clientes e produtos) ficam salvos localmente no seu computador.</p>
+      </div>
     </div>
   </div>
 
   <!-- Scripts -->
   <script src="js/whatsapp.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/cadastro.js?v=2"></script>
   <script>
     // Global drawer toggle for module cards
     function toggleModuleDrawer(btn, event) {
@@ -1958,16 +2480,6 @@
     } else {
       initTestimonialsCarousel();
     }
-
-    // Bind modal triggers
-    document.querySelectorAll('[data-open-modal]').forEach(el => {
-      el.addEventListener('click', (e) => {
-        e.preventDefault();
-        const id = el.getAttribute('data-open-modal');
-        const modal = document.getElementById(id);
-        if (modal) modal.style.display = 'block';
-      });
-    });
   </script>
 </body>
 </html>
