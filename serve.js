@@ -14,7 +14,10 @@ const MIME_TYPES = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
-  '.ico': 'image/x-icon'
+  '.ico': 'image/x-icon',
+  '.exe': 'application/octet-stream',
+  '.dmg': 'application/octet-stream',
+  '.apk': 'application/vnd.android.package-archive'
 };
 
 // Armazenamento em memória com hash scrypt + salt aleatório (nunca armazena senha em texto puro)
@@ -289,19 +292,38 @@ const server = http.createServer(async (req, res) => {
   const ext = path.extname(safePath).toLowerCase();
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
 
-  fs.readFile(safePath, (err, content) => {
-    if (err) {
-      if (err.code === 'ENOENT') {
+  fs.stat(safePath, (err, stats) => {
+    if (err || !stats.isFile()) {
+      if (!err || err.code === 'ENOENT') {
         res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
         res.end('404 Não Encontrado');
       } else {
         res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
         res.end(`Erro no servidor: ${err.code}`);
       }
-    } else {
-      res.writeHead(200, { 'Content-Type': contentType });
-      res.end(content, 'utf-8');
+      return;
     }
+
+    const headers = {
+      'Content-Type': contentType,
+      'Content-Length': stats.size
+    };
+    if (ext === '.exe' || ext === '.dmg' || ext === '.apk') {
+      headers['Content-Disposition'] = `attachment; filename="${path.basename(safePath)}"`;
+    }
+
+    res.writeHead(200, headers);
+    const stream = fs.createReadStream(safePath);
+    stream.on('error', (streamErr) => {
+      if (!res.headersSent) {
+        res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+      }
+      res.end(`Erro no servidor: ${streamErr.code || 'READ_ERROR'}`);
+    });
+    res.on('close', () => {
+      stream.destroy();
+    });
+    stream.pipe(res);
   });
 });
 

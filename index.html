@@ -28,7 +28,7 @@
   <link rel="apple-touch-icon" href="assets/images/atylus-pdv-logo.jpg">
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=9">
   <link rel="stylesheet" href="css/responsive.css?v=8">
   <link rel="stylesheet" href="css/cadastro.css?v=5">
 </head>
@@ -1573,32 +1573,44 @@
             </div>
 
             <span class="download-sub-label">NO COMPUTADOR</span>
-            <a href="assets/downloads/PDV_ATYLUS_Setup.exe" 
-               download="PDV_ATYLUS_Setup.exe"
+            <a href="https://github.com/JoaoCypriano907/PDV-ATYLUS-/releases/download/v1.2.0/ATYLUS-PDV-Essencial-Setup-1.2.0.exe" 
+               download="ATYLUS-PDV-Essencial-Setup-1.2.0.exe"
                class="btn-download-blue">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.902-1.799"/></svg>
-              Baixar para Windows (Grátis)
+              <span>Baixar para Windows (Grátis)</span>
             </a>
-            <a href="assets/downloads/PDV_ATYLUS_Mac.dmg" 
-               download="PDV_ATYLUS_Mac.dmg"
-               class="btn-download-light">
+            <button type="button"
+               onclick="alert('Versão para macOS em breve! Por enquanto, o Atylus PDV Essencial v1.2.0 está disponível para Windows 10 ou superior.');"
+               class="btn-download-light btn-download-soon"
+               style="width: 100%; border: none;"
+               aria-disabled="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 4.17c.62-.75 1.04-1.8 0.93-2.85-.9.04-1.99.6-2.64 1.35-.57.65-1.07 1.71-.93 2.73 1.01.08 2.02-.48 2.64-1.23z"/></svg>
-              Baixar para macOS (Grátis)
-            </a>
-            <div style="font-size: 0.72rem; color: #64748b; margin-top: 4px; margin-bottom: 12px;">Windows 10 ou superior • macOS 12 ou superior</div>
+              <span>Baixar para macOS</span>
+              <span class="download-soon-tag">Em breve</span>
+            </button>
+            <div class="download-meta-info">
+              <strong>Atylus PDV Essencial v1.2.0</strong> (~117 MB) • Windows 10 ou superior<br>
+              macOS 12 ou superior: disponível em breve
+            </div>
 
             <span class="download-sub-label">NO CELULAR</span>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-              <a href="assets/downloads/PDV_ATYLUS.apk" 
-                 download="PDV_ATYLUS.apk"
-                 class="btn-download-green">
-                Baixar para Android
-              </a>
-              <a href="javascript:void(0);" 
-                 onclick="alert('Versão iOS disponível na App Store em breve! Use pelo navegador web no iPhone.');"
-                 class="btn-download-dark">
-                Baixar para iPhone
-              </a>
+              <button type="button"
+                 onclick="alert('Versão para Android (APK) em breve! Por enquanto, instale o Atylus PDV Essencial v1.2.0 no computador Windows.');"
+                 class="btn-download-green btn-download-soon"
+                 style="width: 100%; border: none; margin-bottom: 0; flex-wrap: wrap;"
+                 aria-disabled="true">
+                <span>Android</span>
+                <span class="download-soon-tag">Em breve</span>
+              </button>
+              <button type="button"
+                 onclick="alert('Versão para iPhone (iOS) em breve! Por enquanto, utilize o Atylus PDV Essencial v1.2.0 no computador Windows.');"
+                 class="btn-download-dark btn-download-soon"
+                 style="width: 100%; flex-wrap: wrap;"
+                 aria-disabled="true">
+                <span>iPhone</span>
+                <span class="download-soon-tag">Em breve</span>
+              </button>
             </div>
           </div>
 

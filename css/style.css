@@ -2152,6 +2152,54 @@ ul, ol {
   transition: all var(--transition);
 }
 
+.btn-download-soon {
+  opacity: 0.78;
+  cursor: pointer;
+}
+
+.btn-download-soon:hover {
+  opacity: 0.95;
+}
+
+.download-soon-tag {
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.18);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.btn-download-light .download-soon-tag {
+  background: #fef3c7;
+  color: #b45309;
+  border-color: #fde68a;
+}
+
+.btn-download-green .download-soon-tag {
+  background: rgba(15, 23, 42, 0.25);
+  color: #fef08a;
+  border-color: rgba(254, 240, 138, 0.45);
+}
+
+.download-meta-info {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  margin-top: 4px;
+  margin-bottom: 12px;
+  line-height: 1.45;
+}
+
+.download-meta-info strong {
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
 .dark-card-footer-tip {
   font-size: 0.78rem;
   color: #64748b;
