@@ -108,6 +108,27 @@
    BREAKPOINTS
    ========================================================================== */
 
+/* 0. Compact Desktop Navigation (max-width: 1240px) */
+@media (max-width: 1240px) {
+  .nav-container {
+    gap: 14px;
+  }
+
+  .site-header .brand-logo-svg {
+    width: 188px;
+    height: 41px;
+  }
+
+  .nav-links {
+    gap: 1px;
+  }
+
+  .nav-link {
+    font-size: 0.84rem;
+    padding: 7px 10px;
+  }
+}
+
 /* 1. Tablets & Small Laptops (max-width: 1120px) */
 @media (max-width: 1120px) {
   .nav-links {
