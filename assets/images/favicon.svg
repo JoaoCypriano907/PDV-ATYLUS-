@@ -1,14 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="favBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#3B82F6" />
-      <stop offset="40%" stop-color="#2563EB" />
-      <stop offset="100%" stop-color="#1D4ED8" />
+    <linearGradient id="bgGrad" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="50%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <radialGradient id="topGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(22 10) rotate(60) scale(38)">
+      <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="trailGrad" x1="6" y1="0" x2="20" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#E0F2FE" stop-opacity="1"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="18" fill="url(#favBlueGrad)"/>
-  <rect x="1" y="1" width="62" height="62" rx="17" stroke="#60A5FA" stroke-width="2" stroke-opacity="0.5"/>
-  <text x="32" y="47" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-weight="900" font-size="42">
-    A
-  </text>
+
+  <!-- Rounded App Icon Base -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bgGrad)"/>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#topGlow)"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" stroke="#93C5FD" stroke-opacity="0.4" stroke-width="1.5"/>
+
+  <!-- Speed Trails -->
+  <line x1="8.5" y1="26" x2="15.5" y2="26" stroke="url(#trailGrad)" stroke-width="4" stroke-linecap="round"/>
+  <line x1="10.5" y1="35" x2="17" y2="35" stroke="url(#trailGrad)" stroke-width="3.6" stroke-linecap="round"/>
+
+  <!-- Subtle Cart Fill for crisp 16x16 silhouette -->
+  <path d="M21 21H52L47.5 39H25L21 21Z" fill="#FFFFFF" fill-opacity="0.2"/>
+
+  <!-- Shopping Cart Frame -->
+  <path d="M12.5 16H19.5L24.8 39.5H47.5L52.2 21H21.2" stroke="#FFFFFF" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Inner Accent Bar -->
+  <path d="M25.5 30H48.5" stroke="#BAE6FD" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Wheels -->
+  <circle cx="28" cy="48.5" r="4.4" fill="#FFFFFF"/>
+  <circle cx="44.5" cy="48.5" r="4.4" fill="#FFFFFF"/>
 </svg>
