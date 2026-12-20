@@ -238,7 +238,7 @@
         <div class="hero-screens-wrap">
           <div class="hero-screens-glow" aria-hidden="true"></div>
           <div class="hero-screens-stage">
-            <svg class="hero-screens-svg" viewBox="0 0 700 520" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tela de login do Atylus PDV no computador e painel no celular">
+            <svg class="hero-screens-svg" viewBox="0 -16 700 540" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tela de login do Atylus PDV no computador e painel no celular">
               <defs>
                 <linearGradient id="imacStandGrad" x1="0%" y1="0%" x2="0%" y2="100%">
                   <stop offset="0%" stop-color="#CBD5E1"/>
@@ -256,9 +256,9 @@
                 </linearGradient>
                 <linearGradient id="screenSheenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-                  <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0"/>
-                  <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.24"/>
-                  <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0"/>
+                  <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0"/>
+                  <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+                  <stop offset="58%" stop-color="#FFFFFF" stop-opacity="0"/>
                   <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
                 </linearGradient>
                 <filter id="monitorShadow" x="-10%" y="-10%" width="125%" height="130%">
@@ -266,6 +266,9 @@
                 </filter>
                 <filter id="phoneShadow" x="-20%" y="-15%" width="145%" height="135%">
                   <feDropShadow dx="-8" dy="18" stdDeviation="14" flood-color="#0F172A" flood-opacity="0.28"/>
+                </filter>
+                <filter id="badgeShadow" x="-20%" y="-25%" width="140%" height="165%">
+                  <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.14"/>
                 </filter>
                 <clipPath id="monitorScreenClip">
                   <rect x="30" y="34" width="510" height="316" rx="6"/>
@@ -275,9 +278,18 @@
                 </clipPath>
               </defs>
 
-              <!-- Desk Floor Shadow -->
-              <ellipse cx="285" cy="462" rx="215" ry="12" fill="#0F172A" fill-opacity="0.09"/>
-              <ellipse cx="578" cy="508" rx="82" ry="9" fill="#0F172A" fill-opacity="0.14"/>
+              <!-- Ambient Floating Accent Particles -->
+              <g class="hero-particles" aria-hidden="true">
+                <circle class="hero-particle p1" cx="12" cy="86" r="5" fill="#3B82F6" fill-opacity="0.45"/>
+                <circle class="hero-particle p2" cx="46" cy="24" r="3.5" fill="#38BDF8" fill-opacity="0.55"/>
+                <circle class="hero-particle p3" cx="672" cy="148" r="5.5" fill="#10B981" fill-opacity="0.45"/>
+                <circle class="hero-particle p4" cx="680" cy="402" r="4" fill="#2563EB" fill-opacity="0.4"/>
+                <circle class="hero-particle p5" cx="430" cy="458" r="4.5" fill="#38BDF8" fill-opacity="0.45"/>
+              </g>
+
+              <!-- Desk Floor Shadows (synced with float animations) -->
+              <ellipse class="hero-monitor-shadow" cx="285" cy="462" rx="215" ry="12" fill="#0F172A" fill-opacity="0.09"/>
+              <ellipse class="hero-phone-shadow" cx="578" cy="508" rx="82" ry="9" fill="#0F172A" fill-opacity="0.14"/>
 
               <!-- ==================== 1. DESKTOP MONITOR (LOGIN SCREEN) ==================== -->
               <g class="hero-monitor-layer">
@@ -329,8 +341,9 @@
                   <rect x="500" y="196" width="156" height="30" fill="#FFFFFF"/>
                   <line x1="500" y1="226" x2="656" y2="226" stroke="#E2E8F0" stroke-width="0.8"/>
                   <circle cx="514" cy="211" r="7.5" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.8"/>
-                  <path d="M510 209 H517 L516 213 H511 Z" fill="#2563EB"/>
+                  <path class="hero-mini-cart" d="M510 209 H517 L516 213 H511 Z" fill="#2563EB"/>
                   <text x="526" y="210" fill="#0F172A" font-family="'Plus Jakarta Sans','Inter',sans-serif" font-weight="900" font-size="7.5">Atylus <tspan fill="#2563EB">PDV</tspan></text>
+                  <circle cx="528" cy="218" r="2" fill="#16A34A" class="hero-live-ring"/>
                   <circle cx="528" cy="218" r="2" fill="#16A34A" class="hero-live-pulse"/>
                   <text x="533" y="219.8" fill="#16A34A" font-family="'Inter',sans-serif" font-weight="800" font-size="5">OPEN</text>
                   <circle cx="642" cy="211" r="7" fill="#DBEAFE"/>
@@ -349,52 +362,68 @@
                   <text x="622.5" y="272.5" fill="#475569" font-family="'Inter',sans-serif" font-weight="700" font-size="4.8">2 de 8</text>
 
                   <!-- Step 1: Primeira venda (Feito) -->
-                  <rect x="514" y="287" width="128" height="24" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.6"/>
-                  <circle cx="524" cy="299" r="5" fill="#DCFCE7"/>
-                  <path d="M521.5 299 L523.5 301 L526.8 297.2" stroke="#16A34A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-                  <text x="533" y="297.5" fill="#0F172A" font-family="'Inter',sans-serif" font-weight="800" font-size="5.8">Primeira venda</text>
-                  <text x="533" y="305" fill="#64748B" font-family="'Inter',sans-serif" font-size="4.4">Caixa aberto e registrado</text>
-                  <rect x="608" y="293" width="28" height="12" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="0.6"/>
-                  <text x="613.5" y="300.8" fill="#15803D" font-family="'Inter',sans-serif" font-weight="800" font-size="4.8">✓ Feito</text>
+                  <g class="hero-step-row s1">
+                    <rect x="514" y="287" width="128" height="24" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.6"/>
+                    <circle cx="524" cy="299" r="5" fill="#DCFCE7"/>
+                    <path d="M521.5 299 L523.5 301 L526.8 297.2" stroke="#16A34A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <text x="533" y="297.5" fill="#0F172A" font-family="'Inter',sans-serif" font-weight="800" font-size="5.8">Primeira venda</text>
+                    <text x="533" y="305" fill="#64748B" font-family="'Inter',sans-serif" font-size="4.4">Caixa aberto e registrado</text>
+                    <rect x="608" y="293" width="28" height="12" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="0.6"/>
+                    <text x="613.5" y="300.8" fill="#15803D" font-family="'Inter',sans-serif" font-weight="800" font-size="4.8">✓ Feito</text>
+                  </g>
 
                   <!-- Step 2: Seus dados (Feito) -->
-                  <rect x="514" y="315" width="128" height="24" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.6"/>
-                  <circle cx="524" cy="327" r="5" fill="#DCFCE7"/>
-                  <path d="M521.5 327 L523.5 329 L526.8 325.2" stroke="#16A34A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-                  <text x="533" y="325.5" fill="#0F172A" font-family="'Inter',sans-serif" font-weight="800" font-size="5.8">Seus dados</text>
-                  <text x="533" y="333" fill="#64748B" font-family="'Inter',sans-serif" font-size="4.4">Produtos importados</text>
-                  <rect x="608" y="321" width="28" height="12" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="0.6"/>
-                  <text x="613.5" y="328.8" fill="#15803D" font-family="'Inter',sans-serif" font-weight="800" font-size="4.8">✓ Feito</text>
+                  <g class="hero-step-row s2">
+                    <rect x="514" y="315" width="128" height="24" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="0.6"/>
+                    <circle cx="524" cy="327" r="5" fill="#DCFCE7"/>
+                    <path d="M521.5 327 L523.5 329 L526.8 325.2" stroke="#16A34A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <text x="533" y="325.5" fill="#0F172A" font-family="'Inter',sans-serif" font-weight="800" font-size="5.8">Seus dados</text>
+                    <text x="533" y="333" fill="#64748B" font-family="'Inter',sans-serif" font-size="4.4">Produtos importados</text>
+                    <rect x="608" y="321" width="28" height="12" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="0.6"/>
+                    <text x="613.5" y="328.8" fill="#15803D" font-family="'Inter',sans-serif" font-weight="800" font-size="4.8">✓ Feito</text>
+                  </g>
 
                   <!-- Step 3: Vender no celular (Fazer agora) -->
-                  <rect x="514" y="343" width="128" height="24" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.6"/>
-                  <circle cx="524" cy="355" r="5" fill="#EFF6FF"/>
-                  <rect x="522.2" y="352" width="3.6" height="6" rx="0.8" stroke="#2563EB" stroke-width="0.9"/>
-                  <text x="533" y="353.5" fill="#0F172A" font-family="'Inter',sans-serif" font-weight="800" font-size="5.8">Vender no celular</text>
-                  <text x="533" y="361" fill="#64748B" font-family="'Inter',sans-serif" font-size="4.4">Leia o QR Code e venda</text>
-                  <rect x="598" y="349" width="38" height="12" rx="6" fill="#2563EB"/>
-                  <text x="602.5" y="356.8" fill="#FFFFFF" font-family="'Inter',sans-serif" font-weight="800" font-size="4.5">Fazer agora →</text>
+                  <g class="hero-step-row s3">
+                    <rect x="514" y="343" width="128" height="24" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.6"/>
+                    <circle cx="524" cy="355" r="5" fill="#EFF6FF"/>
+                    <rect x="522.2" y="352" width="3.6" height="6" rx="0.8" stroke="#2563EB" stroke-width="0.9"/>
+                    <text x="533" y="353.5" fill="#0F172A" font-family="'Inter',sans-serif" font-weight="800" font-size="5.8">Vender no celular</text>
+                    <text x="533" y="361" fill="#64748B" font-family="'Inter',sans-serif" font-size="4.4">Leia o QR Code e venda</text>
+                    <g class="hero-phone-cta c1">
+                      <rect x="598" y="349" width="38" height="12" rx="6" fill="#2563EB"/>
+                      <text x="602.5" y="356.8" fill="#FFFFFF" font-family="'Inter',sans-serif" font-weight="800" font-size="4.5">Fazer agora →</text>
+                    </g>
+                  </g>
 
                   <!-- Step 4: Mercado Pago (Fazer agora) -->
-                  <rect x="514" y="371" width="128" height="24" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.6"/>
-                  <circle cx="524" cy="383" r="5" fill="#EFF6FF"/>
-                  <rect x="521" y="381" width="6" height="4" rx="0.8" stroke="#2563EB" stroke-width="0.9"/>
-                  <text x="533" y="381.5" fill="#0F172A" font-family="'Inter',sans-serif" font-weight="800" font-size="5.8">Mercado Pago</text>
-                  <text x="533" y="389" fill="#64748B" font-family="'Inter',sans-serif" font-size="4.4">Pix automático no caixa</text>
-                  <rect x="598" y="377" width="38" height="12" rx="6" fill="#2563EB"/>
-                  <text x="602.5" y="384.8" fill="#FFFFFF" font-family="'Inter',sans-serif" font-weight="800" font-size="4.5">Fazer agora →</text>
+                  <g class="hero-step-row s4">
+                    <rect x="514" y="371" width="128" height="24" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.6"/>
+                    <circle cx="524" cy="383" r="5" fill="#EFF6FF"/>
+                    <rect x="521" y="381" width="6" height="4" rx="0.8" stroke="#2563EB" stroke-width="0.9"/>
+                    <text x="533" y="381.5" fill="#0F172A" font-family="'Inter',sans-serif" font-weight="800" font-size="5.8">Mercado Pago</text>
+                    <text x="533" y="389" fill="#64748B" font-family="'Inter',sans-serif" font-size="4.4">Pix automático no caixa</text>
+                    <g class="hero-phone-cta c2">
+                      <rect x="598" y="377" width="38" height="12" rx="6" fill="#2563EB"/>
+                      <text x="602.5" y="384.8" fill="#FFFFFF" font-family="'Inter',sans-serif" font-weight="800" font-size="4.5">Fazer agora →</text>
+                    </g>
+                  </g>
 
                   <!-- Step 5: Impressora (Fazer agora) -->
-                  <rect x="514" y="399" width="128" height="24" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.6"/>
-                  <circle cx="524" cy="411" r="5" fill="#EFF6FF"/>
-                  <text x="533" y="409.5" fill="#0F172A" font-family="'Inter',sans-serif" font-weight="800" font-size="5.8">Impressora</text>
-                  <text x="533" y="417" fill="#64748B" font-family="'Inter',sans-serif" font-size="4.4">Cupom 58mm e 80mm</text>
-                  <rect x="598" y="405" width="38" height="12" rx="6" fill="#2563EB"/>
-                  <text x="602.5" y="412.8" fill="#FFFFFF" font-family="'Inter',sans-serif" font-weight="800" font-size="4.5">Fazer agora →</text>
+                  <g class="hero-step-row s5">
+                    <rect x="514" y="399" width="128" height="24" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.6"/>
+                    <circle cx="524" cy="411" r="5" fill="#EFF6FF"/>
+                    <text x="533" y="409.5" fill="#0F172A" font-family="'Inter',sans-serif" font-weight="800" font-size="5.8">Impressora</text>
+                    <text x="533" y="417" fill="#64748B" font-family="'Inter',sans-serif" font-size="4.4">Cupom 58mm e 80mm</text>
+                    <g class="hero-phone-cta c3">
+                      <rect x="598" y="405" width="38" height="12" rx="6" fill="#2563EB"/>
+                      <text x="602.5" y="412.8" fill="#FFFFFF" font-family="'Inter',sans-serif" font-weight="800" font-size="4.5">Fazer agora →</text>
+                    </g>
+                  </g>
 
                   <!-- Dark Update Pill inside Phone -->
                   <rect x="514" y="427" width="128" height="16" rx="5" fill="#0F172A"/>
-                  <circle cx="522" cy="435" r="2.2" fill="#38BDF8"/>
+                  <circle class="hero-cyan-pulse" cx="522" cy="435" r="2.2" fill="#38BDF8"/>
                   <text x="528" y="437" fill="#FFFFFF" font-family="'Inter',sans-serif" font-weight="700" font-size="4.8">Backup na nuvem e Fiscal disponíveis</text>
 
                   <!-- Bottom Mobile Tab Bar -->
@@ -408,8 +437,27 @@
 
                   <!-- iOS Home Indicator -->
                   <rect x="556" y="488" width="44" height="3" rx="1.5" fill="#CBD5E1"/>
-                  <rect class="hero-screen-sheen" x="420" y="176" width="320" height="320" fill="url(#screenSheenGrad)"/>
+                  <rect class="hero-screen-sheen hero-screen-sheen--phone" x="420" y="176" width="320" height="320" fill="url(#screenSheenGrad)"/>
                 </g>
+              </g>
+
+              <!-- ==================== 3. FLOATING LIVE BADGES ==================== -->
+              <!-- Top-right floating notification badge -->
+              <g class="hero-float-badge hero-float-badge--top" filter="url(#badgeShadow)">
+                <rect x="468" y="0" width="194" height="48" rx="14" fill="#FFFFFF" stroke="#DCFCE7" stroke-width="1.5"/>
+                <circle cx="493" cy="24" r="13" fill="#DCFCE7"/>
+                <path d="M487.5 24.5 L491.5 28.5 L499 20" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="514" y="21" fill="#0F172A" font-family="'Plus Jakarta Sans','Inter',sans-serif" font-weight="800" font-size="11.5">Venda aprovada</text>
+                <text x="514" y="35" fill="#16A34A" font-family="'Inter',sans-serif" font-weight="700" font-size="10">R$ 48,90 • Pix agora</text>
+              </g>
+
+              <!-- Bottom-left floating status badge -->
+              <g class="hero-float-badge hero-float-badge--bottom" filter="url(#badgeShadow)">
+                <rect x="18" y="408" width="176" height="46" rx="14" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5"/>
+                <circle cx="42" cy="431" r="12.5" fill="#EFF6FF"/>
+                <path d="M43.5 422.5 L37.5 431.5 H42 L40.5 439.5 L46.5 430.5 H42 Z" fill="#2563EB"/>
+                <text x="62" y="428" fill="#0F172A" font-family="'Plus Jakarta Sans','Inter',sans-serif" font-weight="800" font-size="11">100% Offline</text>
+                <text x="62" y="441" fill="#64748B" font-family="'Inter',sans-serif" font-weight="600" font-size="9.5">Sem travar no caixa</text>
               </g>
             </svg>
           </div>
