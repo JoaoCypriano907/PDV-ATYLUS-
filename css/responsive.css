@@ -610,6 +610,25 @@
     gap: 10px 18px !important;
   }
 
+  .footer-bottom-bar a.footer-credit-badge {
+    max-width: 100%;
+    padding: 6px 11px 6px 7px;
+  }
+
+  .footer-credit-text {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 1px;
+  }
+
+  .footer-credit-prefix {
+    font-size: 0.72rem;
+  }
+
+  .footer-credit-brand {
+    font-size: 0.8rem;
+  }
+
   .mobile-nav-drawer {
     padding: 20px 20px 28px;
   }
