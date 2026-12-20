@@ -1823,6 +1823,21 @@ ul, ol {
   letter-spacing: 2px;
 }
 
+.scenario-tag {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 5px 11px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--blue-primary);
+  background: var(--blue-subtle);
+  border: 1px solid var(--blue-border);
+  letter-spacing: 0.01em;
+}
+
 .testimonial-quote {
   font-size: 0.92rem;
   color: var(--text-main);
@@ -2843,6 +2858,12 @@ ul, ol {
 
 [data-theme="dark"] .testimonial-quote {
   color: #cbd5e1;
+}
+
+[data-theme="dark"] .scenario-tag {
+  background: rgba(37, 99, 235, 0.16);
+  border-color: rgba(59, 130, 246, 0.35);
+  color: #93c5fd;
 }
 
 [data-theme="dark"] .author-info h4 {
