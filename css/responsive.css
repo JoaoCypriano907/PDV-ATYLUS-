@@ -286,7 +286,7 @@
 
   .hero-screens-stage {
     max-width: 560px;
-    padding: 24px 112px 28px 6px;
+    padding: 12px 112px 28px 6px;
   }
 
   .hero-phone-unit {
@@ -315,11 +315,6 @@
     padding: 7px 11px 7px 8px;
     border-radius: 12px;
     gap: 8px;
-  }
-
-  .hero-float-card--top {
-    top: 0;
-    right: 8px;
   }
 
   .hero-float-card--bottom {
@@ -821,7 +816,7 @@
 
   /* Compact Hero Dual-Device Showcase on small phones */
   .hero-screens-stage {
-    padding: 22px 72px 24px 0;
+    padding: 10px 72px 24px 0;
   }
 
   .hero-desktop-bezel {
@@ -867,11 +862,6 @@
     padding: 6px 9px 6px 7px;
     border-radius: 10px;
     gap: 6px;
-  }
-
-  .hero-float-card--top {
-    top: 0;
-    right: 2px;
   }
 
   .hero-float-card--bottom {
