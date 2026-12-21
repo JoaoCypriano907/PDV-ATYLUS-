@@ -280,12 +280,65 @@
   }
 
   .hero-screens-wrap {
-    padding: 4px 0 0;
+    padding: 10px 0 14px;
     overflow: hidden;
   }
 
   .hero-screens-stage {
-    max-width: 100%;
+    max-width: 560px;
+    padding: 24px 112px 28px 6px;
+  }
+
+  .hero-phone-unit {
+    width: 144px;
+  }
+
+  .hero-phone-bezel {
+    padding: 5px;
+    border-radius: 22px;
+  }
+
+  .hero-phone-island {
+    top: 9px;
+    width: 36px;
+    height: 9px;
+  }
+
+  .hero-phone-screen {
+    --hp-scale: 0.5154;
+    width: 134px;
+    height: 260px;
+    border-radius: 17px;
+  }
+
+  .hero-float-card {
+    padding: 7px 11px 7px 8px;
+    border-radius: 12px;
+    gap: 8px;
+  }
+
+  .hero-float-card--top {
+    top: 0;
+    right: 8px;
+  }
+
+  .hero-float-card--bottom {
+    left: 2px;
+    bottom: 14px;
+  }
+
+  .hero-float-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+  }
+
+  .hero-float-text strong {
+    font-size: 0.72rem;
+  }
+
+  .hero-float-text span {
+    font-size: 0.65rem;
   }
 
   .hero-pricing-card {
@@ -764,6 +817,85 @@
   .hero-register-btn {
     min-height: 48px;
     font-size: 0.93rem;
+  }
+
+  /* Compact Hero Dual-Device Showcase on small phones */
+  .hero-screens-stage {
+    padding: 22px 72px 24px 0;
+  }
+
+  .hero-desktop-bezel {
+    padding: 5px 5px 6px;
+    border-radius: 12px;
+  }
+
+  .hero-desktop-screen {
+    border-radius: 7px;
+  }
+
+  .hero-stand-neck {
+    height: 20px;
+  }
+
+  .hero-stand-base {
+    height: 4px;
+  }
+
+  .hero-phone-unit {
+    width: 112px;
+  }
+
+  .hero-phone-bezel {
+    padding: 4px;
+    border-radius: 18px;
+  }
+
+  .hero-phone-island {
+    top: 7px;
+    width: 28px;
+    height: 7px;
+  }
+
+  .hero-phone-screen {
+    --hp-scale: 0.4;
+    width: 104px;
+    height: 202px;
+    border-radius: 14px;
+  }
+
+  .hero-float-card {
+    padding: 6px 9px 6px 7px;
+    border-radius: 10px;
+    gap: 6px;
+  }
+
+  .hero-float-card--top {
+    top: 0;
+    right: 2px;
+  }
+
+  .hero-float-card--bottom {
+    left: 0;
+    bottom: 6px;
+  }
+
+  .hero-float-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+  }
+
+  .hero-float-icon svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .hero-float-text strong {
+    font-size: 0.66rem;
+  }
+
+  .hero-float-text span {
+    font-size: 0.59rem;
   }
 
   .btn-download-blue, .btn-download-light, .btn-download-green, .btn-download-dark {
