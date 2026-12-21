@@ -29,9 +29,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png?v=2">
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/style.css?v=10">
-  <link rel="stylesheet" href="css/responsive.css?v=8">
-  <link rel="stylesheet" href="css/cadastro.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/responsive.css?v=9">
+  <link rel="stylesheet" href="css/cadastro.css?v=6">
 </head>
 <body>
 
@@ -218,18 +218,39 @@
           </div>
 
           <div class="hero-cta-actions">
-            <a href="checkout.html" class="btn-blue-buy hero-primary-cta">
-              Comprar por R$ 30,00
-            </a>
-            <div class="hero-trial-pill">
-              <span>⚡ Experimente no seu balcão:</span>
-              <a href="#oferta">Instalação grátis por 3 dias, sem cartão →</a>
+            <div class="hero-cta-row">
+              <a href="checkout.html" class="btn-blue-buy hero-primary-cta">
+                <span>Comprar por R$ 30,00</span>
+                <svg class="hero-cta-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/>
+                  <path d="m13 6 6 6-6 6"/>
+                </svg>
+              </a>
+              <a href="cadastro.html" class="btn-blue-outline hero-register-btn" data-open-cadastro>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <line x1="19" y1="8" x2="19" y2="14"/>
+                  <line x1="22" y1="11" x2="16" y2="11"/>
+                </svg>
+                <span>Fazer cadastro grátis</span>
+              </a>
             </div>
-          </div>
 
-          <div class="hero-register-wrap">
-            <a href="cadastro.html" class="btn-blue-outline hero-register-btn" data-open-cadastro>
-              Fazer cadastro gratuitamente →
+            <a href="#oferta" class="hero-trial-pill">
+              <span class="hero-trial-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+              </span>
+              <span class="hero-trial-copy">
+                <span class="hero-trial-prefix">Experimente no seu balcão:</span>
+                <strong>Instalação grátis por 3 dias, sem cartão</strong>
+              </span>
+              <svg class="hero-trial-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="m13 6 6 6-6 6"/>
+              </svg>
             </a>
           </div>
         </div>

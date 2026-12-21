@@ -257,9 +257,15 @@
   }
 
   .hero-cta-actions {
+    width: 100%;
     align-items: stretch;
-    gap: 12px;
+    gap: 10px;
     margin-top: 22px;
+  }
+
+  .hero-cta-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 
   .hero-primary-cta {
@@ -268,12 +274,9 @@
   }
 
   .hero-trial-pill {
-    display: flex;
-    justify-content: center;
-    text-align: center;
-    border-radius: 16px;
-    padding: 12px 14px;
-    gap: 4px 8px;
+    padding: 11px 12px;
+    font-size: 0.82rem;
+    gap: 9px;
   }
 
   .hero-screens-wrap {
@@ -755,6 +758,12 @@
   .btn-blue-buy {
     min-height: 48px;
     font-size: 0.95rem;
+  }
+
+  .hero-primary-cta,
+  .hero-register-btn {
+    min-height: 48px;
+    font-size: 0.93rem;
   }
 
   .btn-download-blue, .btn-download-light, .btn-download-green, .btn-download-dark {
