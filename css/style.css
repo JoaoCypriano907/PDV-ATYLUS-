@@ -2514,6 +2514,77 @@ ul, ol {
   color: var(--blue-primary);
 }
 
+.footer-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-contact-list li {
+  margin-bottom: 0;
+}
+
+.footer-whatsapp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.footer-whatsapp-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(37, 211, 102, 0.12);
+  color: #16a34a;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.footer-whatsapp-link:hover .footer-whatsapp-icon {
+  background: rgba(37, 211, 102, 0.2);
+  transform: translateY(-1px);
+}
+
+.footer-whatsapp-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.footer-whatsapp-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.footer-whatsapp-number {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.2s ease;
+}
+
+.footer-whatsapp-link:hover .footer-whatsapp-number {
+  color: var(--blue-primary);
+}
+
+.footer-contact-hours {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.footer-contact-cta {
+  margin-top: 4px;
+}
+
 .footer-bottom-bar {
   padding-top: 26px;
   border-top: 1px solid var(--border-light);
@@ -3121,6 +3192,27 @@ ul, ol {
 
 [data-theme="dark"] .footer-links-list a:hover {
   color: #60a5fa;
+}
+
+[data-theme="dark"] .footer-whatsapp-icon {
+  background: rgba(37, 211, 102, 0.16);
+  color: #4ade80;
+}
+
+[data-theme="dark"] .footer-whatsapp-label {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .footer-whatsapp-number {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .footer-whatsapp-link:hover .footer-whatsapp-number {
+  color: #60a5fa;
+}
+
+[data-theme="dark"] .footer-contact-hours {
+  color: #94a3b8;
 }
 
 [data-theme="dark"] .footer-bottom-bar {
